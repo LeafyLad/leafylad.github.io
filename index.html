@@ -1,1 +1,387 @@
-<h1>Hello! My site is coming soon.</h1>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KaleTheSalad | Video editor for YouTube creators</title>
+<meta name="description" content="KaleTheSalad is a Canadian video editor for YouTube creators: long-form videos, stream highlights, Shorts and motion graphics.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700;12..96,800&family=Literata:opsz,wght@7..72,400&display=swap" rel="stylesheet">
+<style>
+  /*
+    The site is laid out like a YouTube channel page: banner, avatar, channel name, "Hire me" where Subscribe goes.
+    The channel tabs are the site's pages (Home = editing, Thumbnails, Photography).
+    Home holds a featured edit like a channel trailer, then shelves of edits.
+  */
+  :root {
+    --bg: #12140D;
+    --raise: #1D2016;
+    --raise-2: #282C1F;
+    --line: #34392A;
+    --text: #EEF1E7;
+    --soft: #B4B9A5;
+    --mute: #8A8F7A;
+    --kale: #7FC142;
+    --kale-hi: #96D45C;
+    --display: "Bricolage Grotesque", "Arial Narrow", Arial, sans-serif;
+    --body: "Literata", Georgia, serif;
+    --wrap: 1284px;
+  }
+  *, *::before, *::after { box-sizing: border-box; min-width: 0; }
+  html { scroll-behavior: smooth; scroll-padding-top: 80px; }
+  body { margin: 0; background: var(--bg); color: var(--text); font-family: var(--display); font-size: 16px; line-height: 1.5; -webkit-font-smoothing: antialiased; overflow-x: clip; }
+  img { display: block; max-width: 100%; }
+  a { color: inherit; }
+  button { font: inherit; color: inherit; cursor: pointer; }
+  :focus-visible { outline: 3px solid var(--kale); outline-offset: 3px; }
+  .wrap { width: min(var(--wrap), 100% - 40px); margin-inline: auto; }
+  .skip { position: absolute; left: -999px; top: 8px; z-index: 99; background: var(--kale); color: var(--bg); padding: 8px 14px; font-weight: 700; }
+  .skip:focus { left: 8px; }
+
+  /* ---------- Top bar ---------- */
+  .bar { position: sticky; top: 0; z-index: 30; background: rgba(18, 20, 13, .95); backdrop-filter: blur(8px); }
+  .bar .wrap { display: flex; align-items: center; justify-content: space-between; height: 60px; }
+  .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; font-weight: 800; font-size: 20px; letter-spacing: -0.01em; }
+  .leaf { flex: none; width: 30px; height: 30px; border-radius: 50%; background: var(--kale); display: grid; place-items: center; }
+  .leaf svg { width: 58%; height: 58%; }
+
+  .pill { display: inline-flex; align-items: center; gap: 8px; text-decoration: none; font-weight: 700; font-size: 15px; padding: 10px 18px; border-radius: 999px; background: var(--raise-2); border: 0; }
+  .pill:hover { background: var(--line); }
+  .pill.go { background: var(--text); color: var(--bg); }
+  .pill.go:hover { background: #fff; }
+  .pill.kale { background: var(--kale); color: var(--bg); }
+  .pill.kale:hover { background: var(--kale-hi); }
+  .pill svg { width: 18px; height: 18px; fill: currentColor; }
+
+  /* ---------- Banner: a fast-cut montage of the videos I've edited ---------- */
+  .banner { position: relative; margin-top: 8px; height: clamp(180px, 24vw, 300px); border-radius: 16px; overflow: hidden; background: #000; }
+  .reel img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; }
+  .reel img.on { opacity: 1; animation: push 1.6s linear forwards; }
+  @keyframes push { from { transform: scale(1.02); } to { transform: scale(1.08); } }
+  .banner::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(12,13,8,.9), rgba(12,13,8,.55) 55%, rgba(12,13,8,.2)); }
+  .banner .art { position: absolute; inset: 0; z-index: 2; display: flex; flex-direction: column; justify-content: center; padding: 0 clamp(20px, 4vw, 56px); }
+  .banner .word { margin: 0; font-weight: 800; font-size: clamp(42px, 8.4vw, 118px); line-height: .9; letter-spacing: -0.045em; }
+  .banner .tag { margin: 12px 0 0; font-weight: 600; font-size: clamp(14px, 1.6vw, 20px); color: var(--kale); }
+
+  /* ---------- Channel header ---------- */
+  .chead { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: clamp(20px, 3vw, 36px); align-items: center; padding: clamp(36px, 5vw, 64px) 0 8px; }
+  .avatar { width: clamp(96px, 14vw, 184px); aspect-ratio: 1; border-radius: 50%; background: var(--kale); display: grid; place-items: center; box-shadow: 0 0 0 4px var(--bg), 0 0 0 6px var(--line); }
+  .avatar svg { width: 56%; height: 56%; }
+  .chead h1 { margin: 0; font-weight: 800; font-size: clamp(36px, 5vw, 64px); line-height: 1.05; letter-spacing: -0.02em; display: flex; align-items: center; gap: 10px; }
+  .chead h1 svg { width: .5em; height: .5em; fill: var(--soft); }
+  .stats { margin: 8px 0 0; color: var(--soft); font-size: 15px; }
+  .stats b { color: var(--text); font-weight: 600; }
+  .about { margin: 8px 0 0; color: var(--soft); font-size: 15px; max-width: 70ch; }
+  .about button { background: none; border: 0; padding: 0; font-weight: 700; color: var(--text); }
+  .about button:hover { text-decoration: underline; }
+  .links { margin: 6px 0 0; font-size: 15px; font-weight: 600; }
+  .links a { color: #8FC9FF; text-decoration: none; }
+  .links a:hover { text-decoration: underline; }
+  .actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
+
+  /* About drawer (the "...more") */
+  .drawer { display: none; margin-top: 16px; background: var(--raise); border-radius: 14px; padding: 18px 20px; max-width: 760px; }
+  .drawer.open { display: block; }
+  .drawer p { margin: 0 0 12px; font-family: var(--body); font-size: 17px; line-height: 1.65; color: var(--text); }
+  .drawer h2 { margin: 16px 0 6px; font-size: 16px; font-weight: 700; }
+  .drawer ul { margin: 0; padding-left: 20px; font-family: var(--body); font-size: 16px; line-height: 1.7; color: var(--soft); }
+  .drawer a { color: var(--kale); }
+
+  /* ---------- Tabs (the site's pages) ---------- */
+  .tabs { border-bottom: 1px solid var(--line); margin-top: 18px; }
+  .tabs nav { display: flex; gap: 4px; overflow-x: auto; }
+  .tabs a { flex: none; text-decoration: none; font-weight: 600; font-size: 16px; color: var(--soft); padding: 12px 14px 14px; border-bottom: 3px solid transparent; }
+  .tabs a:hover { color: var(--text); }
+  .tabs a[aria-current="page"] { color: var(--text); border-color: var(--text); }
+
+  /* ---------- Featured (channel trailer) ---------- */
+  .featured { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 28px; align-items: start; padding: 28px 0 34px; border-bottom: 1px solid var(--line); }
+  .player { position: relative; display: block; width: 100%; aspect-ratio: 16 / 9; border: 0; padding: 0; border-radius: 12px; overflow: hidden; background: #000; }
+  .player img { width: 100%; height: 100%; object-fit: cover; }
+  .player iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+  .playbtn { position: absolute; left: 50%; top: 50%; translate: -50% -50%; width: 76px; height: 54px; border-radius: 16px; background: var(--kale); display: grid; place-items: center; transition: scale .15s ease; }
+  .player:hover .playbtn { scale: 1.07; }
+  .playbtn svg { width: 26px; height: 26px; fill: var(--bg); margin-left: 3px; }
+  .featured h2 { margin: 0; font-weight: 700; font-size: clamp(20px, 2vw, 24px); line-height: 1.25; }
+  .featured .meta { margin: 6px 0 14px; color: var(--soft); font-size: 14px; }
+  .featured .why { margin: 0; font-family: var(--body); font-size: 17px; line-height: 1.65; color: var(--text); max-width: 52ch; }
+  .featured .pill { margin-top: 20px; }
+
+  /* ---------- Shelves ---------- */
+  .shelf { padding: 30px 0; border-bottom: 1px solid var(--line); }
+  .shelf-head { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 16px; }
+  .shelf-head h2 { margin: 0; font-weight: 700; font-size: 21px; }
+  .shelf-head .see { margin-left: auto; font-weight: 600; font-size: 15px; color: var(--kale); text-decoration: none; }
+  .shelf-head .see:hover { text-decoration: underline; }
+  .arrows { display: flex; gap: 8px; }
+  .arrows button { width: 40px; height: 40px; border-radius: 50%; border: 0; background: var(--raise-2); display: grid; place-items: center; }
+  .arrows button:hover { background: var(--line); }
+  .arrows svg { width: 20px; height: 20px; stroke: var(--text); fill: none; stroke-width: 2.4; }
+  .row { display: grid; grid-auto-flow: column; grid-auto-columns: calc((100% - 3 * 16px) / 4); gap: 16px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; padding-bottom: 4px; }
+  .row::-webkit-scrollbar { display: none; }
+  .row > * { scroll-snap-align: start; }
+
+  .vcard { display: block; width: 100%; text-align: left; background: none; border: 0; padding: 0; }
+  .vcard .th { display: block; position: relative; aspect-ratio: 16 / 9; border-radius: 10px; overflow: hidden; background: var(--raise-2); }
+  .vcard .th img { width: 100%; height: 100%; object-fit: cover; transition: transform .25s ease; }
+  .vcard:hover .th img { transform: scale(1.04); }
+  .vcard .badge { position: absolute; right: 6px; bottom: 6px; background: rgba(0,0,0,.82); color: #fff; font-size: 12px; font-weight: 600; padding: 1px 6px; border-radius: 4px; }
+  .vcard h3 { margin: 10px 0 2px; font-size: 15.5px; font-weight: 600; line-height: 1.3; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .vcard .c { margin: 0; font-size: 13.5px; color: var(--mute); }
+
+  /* Services shelf */
+  .svc { background: var(--raise); border-radius: 12px; padding: 18px 18px 20px; display: flex; flex-direction: column; }
+  .svc .ico { width: 40px; height: 40px; border-radius: 10px; background: var(--raise-2); display: grid; place-items: center; margin-bottom: 14px; }
+  .svc .ico svg { width: 22px; height: 22px; stroke: var(--kale); fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .svc h3 { margin: 0 0 6px; font-size: 18px; font-weight: 700; }
+  .svc p { margin: 0; font-family: var(--body); font-size: 15.5px; line-height: 1.6; color: var(--soft); }
+
+  /* Thumbnail preview shelf */
+  .tcard { display: block; border-radius: 10px; overflow: hidden; aspect-ratio: 16 / 9; background: var(--raise-2); }
+  .tcard img { width: 100%; height: 100%; object-fit: cover; transition: transform .25s ease; }
+  .tcard:hover img { transform: scale(1.04); }
+
+  /* ---------- Contact ---------- */
+  .contact { margin-top: 56px; background: var(--kale); color: var(--bg); }
+  .contact .wrap { padding: clamp(56px, 8vw, 96px) 0; }
+  .contact h2 { margin: 0; font-weight: 800; font-size: clamp(38px, 5.6vw, 76px); line-height: 1; letter-spacing: -0.03em; max-width: 14ch; }
+  .contact .mail { display: inline-block; margin-top: 26px; font-weight: 800; font-size: clamp(22px, 3.6vw, 46px); letter-spacing: -0.02em; text-decoration: none; border-bottom: 4px solid var(--bg); overflow-wrap: anywhere; }
+  .contact .mail:hover { color: var(--text); border-color: var(--text); }
+  .contact .actions { margin-top: 28px; }
+  .contact .pill { background: var(--bg); color: var(--text); }
+  .contact .pill:hover { background: var(--raise-2); }
+
+  footer { color: var(--mute); font-size: 14px; }
+  footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 16px; padding: 24px 0; }
+  footer a { color: var(--text); text-decoration: none; }
+  footer a:hover { color: var(--kale); }
+
+  /* ---------- Video modal ---------- */
+  dialog { border: 0; padding: 0; background: transparent; width: min(1100px, 94vw); max-width: none; }
+  dialog::backdrop { background: rgba(8, 9, 5, .9); }
+  dialog .player { border-radius: 12px; }
+  dialog .close { position: fixed; top: 16px; right: 16px; width: 48px; height: 48px; border-radius: 50%; border: 0; background: var(--raise-2); display: grid; place-items: center; }
+  dialog .close:hover { background: var(--line); }
+  dialog .close svg { width: 22px; height: 22px; stroke: var(--text); stroke-width: 2.5; fill: none; }
+  dialog .cap { color: var(--text); margin: 12px 2px 0; font-weight: 700; font-size: 18px; }
+  dialog .cap span { display: block; font-weight: 500; font-size: 14px; color: var(--soft); }
+
+  @media (max-width: 1000px) {
+    .row { grid-auto-columns: calc((100% - 2 * 16px) / 3); }
+    .featured { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 700px) {
+    .chead { grid-template-columns: 1fr; gap: 14px; }
+    .row { grid-auto-columns: 78%; }
+    .arrows { display: none; }
+    .bar .pill { padding: 8px 14px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .reel img.on { animation: none; }
+    .vcard .th img, .tcard img, .playbtn { transition: none; }
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="bar">
+  <div class="wrap">
+    <a class="brand" href="index.html"><span class="leaf" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M6 26C6 14 14 6 27 5c-1 13-9 21-21 21z" fill="#12140D"/></svg></span>KaleTheSalad</a>
+    <a class="pill kale" href="#contact">Hire me</a>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap">
+
+    <section class="chead" aria-label="About KaleTheSalad">
+      <div class="avatar" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M6 26C6 14 14 6 27 5c-1 13-9 21-21 21z" fill="#12140D"/></svg></div>
+      <div>
+        <h1>KaleTheSalad <svg viewBox="0 0 24 24" role="img" aria-label="Verified"><path d="M12 2a10 10 0 100 20 10 10 0 000-20zm-1.5 14.5l-4-4 1.4-1.4 2.6 2.6 5.6-5.6 1.4 1.4-7 7z"/></svg></h1>
+        <p class="stats"><b>@KaleTheSalad_</b> · Video editor · 5+ years editing · Canada</p>
+        <p class="about">Long-form edits, stream highlights and Shorts for gaming creators. <button type="button" id="moreBtn" aria-expanded="false" aria-controls="drawer">...more</button></p>
+        <p class="links"><a href="https://twitter.com/KaleTheSalad_" target="_blank" rel="noopener">twitter.com/KaleTheSalad_</a> and <a href="#contact">2 more links</a></p>
+        <div class="actions">
+          <a class="pill go" href="#contact">Hire me</a>
+          <a class="pill" href="mailto:kalethesalad.business@gmail.com?subject=Editing%20inquiry"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v14H3V5zm2 2v.5l7 4.5 7-4.5V7H5zm14 2.8l-7 4.5-7-4.5V17h14V9.8z"/></svg>Email</a>
+        </div>
+        <div class="drawer" id="drawer">
+          <p>I'm Cale, a Canadian video editor. For over five years I've cut long-form commentary, stream highlights and Shorts for gaming creators, mostly in the Overwatch community. I care about pacing: the cut that keeps someone watching to the end.</p>
+          <h2>What I can do for your channel</h2>
+          <ul>
+            <li>Long-form edits, 10 to 50 minutes, with chapters and on-screen sources</li>
+            <li>Stream highlights pulled from hours of VODs</li>
+            <li>Vertical Shorts, TikToks and Reels with captions</li>
+            <li>Motion graphics, plus thumbnails to match the video</li>
+          </ul>
+          <h2>Links</h2>
+          <ul>
+            <li>Email: <a href="mailto:kalethesalad.business@gmail.com">kalethesalad.business@gmail.com</a></li>
+            <li>Twitter: <a href="https://twitter.com/KaleTheSalad_" target="_blank" rel="noopener">@KaleTheSalad_</a></li>
+            <li>Twitch: <a href="https://www.twitch.tv/KaleTheSalad" target="_blank" rel="noopener">KaleTheSalad</a></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <div class="tabs">
+      <nav aria-label="Pages">
+        <a href="index.html" aria-current="page">Home</a>
+        <a href="thumbnails.html">Thumbnails</a>
+        <a href="photography.html">Photography</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+
+    <section class="featured" aria-labelledby="feat-title">
+      <div id="featPlayer"></div>
+      <div>
+        <h2 id="feat-title"></h2>
+        <p class="meta" id="featMeta"></p>
+        <p class="why">A 50-minute video essay for YourOverwatch, with chapters, on-screen sources and gameplay cut to keep a long argument moving.</p>
+        <a class="pill" href="#long">More long-form edits</a>
+      </div>
+    </section>
+
+    <section class="shelf" id="long" aria-labelledby="long-h">
+      <div class="shelf-head"><h2 id="long-h">Long-form edits</h2><div class="arrows" data-for="rowLong"></div></div>
+      <div class="row" id="rowLong"></div>
+    </section>
+
+    <section class="shelf" aria-labelledby="stream-h">
+      <div class="shelf-head"><h2 id="stream-h">Stream highlights &amp; collabs</h2><div class="arrows" data-for="rowStream"></div></div>
+      <div class="row" id="rowStream"></div>
+    </section>
+
+    <section class="shelf" aria-labelledby="svc-h">
+      <div class="shelf-head"><h2 id="svc-h">What I edit</h2><div class="arrows" data-for="rowSvc"></div></div>
+      <div class="row" id="rowSvc">
+        <article class="svc"><span class="ico"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M10 9l5 3-5 3z"/></svg></span><h3>Long form</h3><p>Commentary, news and essay videos up to 50 minutes, paced so people stay to the end.</p></article>
+        <article class="svc"><span class="ico"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h10M4 17h13"/><circle cx="19" cy="15.5" r="2.5"/></svg></span><h3>Stream highlights</h3><p>Hours of Twitch or YouTube VODs cut down to the moments worth watching.</p></article>
+        <article class="svc"><span class="ico"><svg viewBox="0 0 24 24"><rect x="7" y="2.5" width="10" height="19" rx="2"/><path d="M11 18h2"/></svg></span><h3>Shorts</h3><p>Vertical clips for Shorts, TikTok and Reels, with captions and a hook in the first second.</p></article>
+        <article class="svc"><span class="ico"><svg viewBox="0 0 24 24"><path d="M4 20l5-12 4 7 3-4 4 9"/><circle cx="17" cy="5" r="2"/></svg></span><h3>Motion graphics</h3><p>Titles, callouts, zooms and overlays matched to your channel's look.</p></article>
+      </div>
+    </section>
+
+    <section class="shelf" aria-labelledby="th-h" style="border-bottom:0">
+      <div class="shelf-head"><h2 id="th-h">Thumbnails</h2><a class="see" href="thumbnails.html">See all 51</a></div>
+      <div class="row" id="rowThumbs"></div>
+    </section>
+  </div>
+
+  <section class="contact" id="contact">
+    <div class="wrap">
+      <h2>Got footage that needs editing?</h2>
+      <a class="mail" href="mailto:kalethesalad.business@gmail.com?subject=Editing%20inquiry">kalethesalad.business@gmail.com</a>
+      <div class="actions">
+        <a class="pill" href="mailto:kalethesalad.business@gmail.com?subject=Editing%20inquiry">Email me</a>
+        <a class="pill" href="https://twitter.com/KaleTheSalad_" target="_blank" rel="noopener">DM me on Twitter</a>
+        <a class="pill" href="https://www.twitch.tv/KaleTheSalad" target="_blank" rel="noopener">Twitch</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>&copy; <span id="yr"></span> KaleTheSalad</span>
+    <a href="#main">Back to top</a>
+  </div>
+</footer>
+
+<dialog id="modal" aria-label="Video player">
+  <button class="close" type="button" id="closeModal" aria-label="Close video"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  <div class="player" id="modalPlayer"></div>
+  <p class="cap" id="modalCap"></p>
+</dialog>
+
+<script>
+{
+  /* ---------- Your edits ----------
+     The first video is the featured one at the top.
+     type: "long" or "stream" decides which shelf it goes on. length is optional. */
+  const VIDEOS = [
+    { id: "wTyR1ZvBM08", title: "6v6 is Overwatch Flat Earth", channel: "YourOverwatch", type: "long", length: "50 min" },
+    { id: "AWOsm3NwO0U", title: "Blizzard Dev Leak Explains Why Jeff Kaplan Quit", channel: "YourOverwatch", type: "long" },
+    { id: "hE1gOMV7wck", title: "Blizzard is Fixing Everything Wrong with Overwatch 2", channel: "YourOverwatch", type: "long" },
+    { id: "zDSR3EO2J2Y", title: "Overwatch 2: Blizzard LIED to us All About PvE!", channel: "YourOverwatch", type: "long" },
+    { id: "zPfVTy1YiPk", title: "Overwatch Boomers Really Want 6v6 Back...", channel: "YourOverwatch", type: "long" },
+    { id: "bid8SBOJmvA", title: "Kiriko & Mercy BUFFED! Full Season 8 Patch Review", channel: "YourOverwatch", type: "long" },
+    { id: "PSjo3jdIXUc", title: "The Worst Ana Flank Of All Time", channel: "YourOverwatch", type: "stream" },
+    { id: "XZ75rT9Wjcg", title: "i accidentally ruined our family vacation...", channel: "xPillpeia", type: "stream" },
+    { id: "Vx4vONTPr4A", title: "this collab ended in disaster...", channel: "xPillpeia", type: "stream" }
+  ];
+  const THUMBS = ["970c9a034d6c493cbefd7423e2fb22af","cda4754f69344bf1b9ea34a1813d02f8","39ba671a437242beb159eaf28f793ea6","51b5e6debcb34b9e96b406aea4bdd244","03e67cc7364b4c3faecd89dff84c4b9c","1f386d149913404696d5aa41d5835a98","e6b6ec10f10a4c0786c9d9c01038a923","c1988d31ea5a4df8ae4ddfb93ebabbeb"];
+
+  const esc = s => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+  const yt = (id, q) => `https://i.ytimg.com/vi/${id}/${q}.jpg`;
+  const embed = id => `<iframe src="https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0" title="YouTube video player" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`;
+  const playSvg = `<svg viewBox="0 0 24 24"><path d="M6 4l15 8-15 8z"/></svg>`;
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+
+  // "...more" drawer
+  const moreBtn = document.getElementById("moreBtn"), drawer = document.getElementById("drawer");
+  moreBtn.addEventListener("click", () => {
+    const open = drawer.classList.toggle("open");
+    moreBtn.setAttribute("aria-expanded", String(open));
+    moreBtn.textContent = open ? "Show less" : "...more";
+  });
+
+  // Featured edit
+  const feat = VIDEOS[0];
+  document.getElementById("feat-title").textContent = feat.title;
+  document.getElementById("featMeta").textContent = `Edited for ${feat.channel}${feat.length ? " · " + feat.length : ""}`;
+  const fp = document.getElementById("featPlayer");
+  fp.innerHTML = `<button class="player" type="button" aria-label="Play ${esc(feat.title)}"><img src="${yt(feat.id, "maxresdefault")}" alt="" fetchpriority="high"><span class="playbtn">${playSvg}</span></button>`;
+  const fImg = fp.querySelector("img");
+  fImg.addEventListener("error", () => { fImg.src = yt(feat.id, "hqdefault"); }, { once: true });
+  fp.querySelector("button").addEventListener("click", () => { fp.innerHTML = `<div class="player">${embed(feat.id)}</div>`; }, { once: true });
+
+  // Shelves
+  const card = (v, i) => `<button class="vcard" type="button" data-i="${i}">
+      <span class="th"><img src="${yt(v.id, "hqdefault")}" alt="" loading="lazy">${v.length ? `<span class="badge">${esc(v.length)}</span>` : ""}</span>
+      <h3>${esc(v.title)}</h3><p class="c">Edited for ${esc(v.channel)}</p></button>`;
+  document.getElementById("rowLong").innerHTML = VIDEOS.map((v, i) => i > 0 && v.type === "long" ? card(v, i) : "").join("");
+  document.getElementById("rowStream").innerHTML = VIDEOS.map((v, i) => v.type === "stream" ? card(v, i) : "").join("");
+  document.getElementById("rowThumbs").innerHTML = THUMBS.map(t =>
+    `<a class="tcard" href="thumbnails.html" aria-label="See all thumbnails"><img src="https://static.wixstatic.com/media/aefc72_${t}~mv2.png/v1/fill/w_640,h_360,al_c,q_85,enc_auto/t.png" alt="" loading="lazy"></a>`).join("");
+
+  // Shelf arrows (only shown when a row overflows)
+  const chev = d => `<svg viewBox="0 0 24 24"><path d="${d}"/></svg>`;
+  document.querySelectorAll(".shelf").forEach(sh => {
+    const row = sh.querySelector(".row");
+    let arrows = sh.querySelector(".arrows");
+    if (!arrows) { arrows = document.createElement("div"); arrows.className = "arrows"; sh.querySelector(".shelf-head").appendChild(arrows); }
+    arrows.innerHTML = `<button type="button" aria-label="Scroll left">${chev("M15 5l-7 7 7 7")}</button><button type="button" aria-label="Scroll right">${chev("M9 5l7 7-7 7")}</button>`;
+    const [l, r] = arrows.querySelectorAll("button");
+    const step = dir => row.scrollBy({ left: dir * row.clientWidth * 0.9, behavior: reduce ? "auto" : "smooth" });
+    l.addEventListener("click", () => step(-1));
+    r.addEventListener("click", () => step(1));
+    const check = () => { arrows.style.visibility = row.scrollWidth > row.clientWidth + 4 ? "visible" : "hidden"; };
+    new ResizeObserver(check).observe(row); check();
+  });
+
+  // Video modal
+  const modal = document.getElementById("modal"), mp = document.getElementById("modalPlayer"), cap = document.getElementById("modalCap");
+  document.addEventListener("click", e => {
+    const b = e.target.closest(".vcard");
+    if (!b) return;
+    const v = VIDEOS[+b.dataset.i];
+    mp.innerHTML = embed(v.id);
+    cap.innerHTML = `${esc(v.title)}<span>Edited for ${esc(v.channel)}</span>`;
+    modal.showModal();
+  });
+  const close = () => modal.close();
+  document.getElementById("closeModal").addEventListener("click", close);
+  modal.addEventListener("click", e => { if (e.target === modal) close(); });
+  modal.addEventListener("close", () => { mp.innerHTML = ""; });
+
+  document.getElementById("yr").textContent = new Date().getFullYear();
+}
+</script>
+</body>
+</html>
