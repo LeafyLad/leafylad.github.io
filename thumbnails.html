@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Thumbnails | Cale Cullen (KaleTheSalad)</title>
+<meta name="description" content="YouTube thumbnails designed by Cale Cullen (KaleTheSalad).">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700;12..96,800&family=Literata:opsz,wght@7..72,400&display=swap" rel="stylesheet">
+<style>
+  /* Thumbnails tab of the channel-style site. Header and tabs match index.html. */
+  :root {
+    --bg: #12140D; --raise: #1D2016; --raise-2: #282C1F; --line: #34392A;
+    --text: #EEF1E7; --soft: #B4B9A5; --mute: #8A8F7A; --kale: #7FC142; --kale-hi: #96D45C;
+    --display: "Bricolage Grotesque", "Arial Narrow", Arial, sans-serif;
+    --body: "Literata", Georgia, serif;
+    --wrap: 1284px;
+  }
+  *, *::before, *::after { box-sizing: border-box; min-width: 0; }
+  body { margin: 0; background: var(--bg); color: var(--text); font-family: var(--display); font-size: 16px; line-height: 1.5; -webkit-font-smoothing: antialiased; overflow-x: clip; }
+  img { display: block; max-width: 100%; }
+  a { color: inherit; }
+  button { font: inherit; color: inherit; cursor: pointer; }
+  :focus-visible { outline: 3px solid var(--kale); outline-offset: 3px; }
+  .wrap { width: min(var(--wrap), 100% - 40px); margin-inline: auto; }
+
+  .bar { position: sticky; top: 0; z-index: 30; background: rgba(18, 20, 13, .95); backdrop-filter: blur(8px); }
+  .bar .wrap { display: flex; align-items: center; justify-content: space-between; height: 60px; }
+  .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; font-weight: 800; font-size: 20px; letter-spacing: -0.01em; }
+  .leaf { flex: none; width: 30px; height: 30px; border-radius: 50%; background: var(--kale); display: grid; place-items: center; }
+  .leaf svg { width: 58%; height: 58%; }
+  .pill { display: inline-flex; align-items: center; gap: 8px; text-decoration: none; font-weight: 700; font-size: 15px; padding: 10px 18px; border-radius: 999px; background: var(--raise-2); border: 0; }
+  .pill:hover { background: var(--line); }
+  .pill.kale { background: var(--kale); color: var(--bg); }
+  .pill.kale:hover { background: var(--kale-hi); }
+
+  /* Compact channel header */
+  .chead { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: clamp(16px, 2.5vw, 28px); align-items: center; padding: clamp(28px, 4vw, 44px) 0 6px; }
+  .avatar { width: clamp(72px, 8vw, 104px); aspect-ratio: 1; border-radius: 50%; background: var(--kale); display: grid; place-items: center; box-shadow: 0 0 0 4px var(--bg), 0 0 0 6px var(--line); }
+  .avatar svg { width: 56%; height: 56%; }
+  .chead h1 { margin: 0; font-weight: 800; font-size: clamp(30px, 3.6vw, 44px); line-height: 1.05; letter-spacing: -0.02em; display: flex; align-items: center; gap: 10px; }
+  .chead h1 svg { width: .5em; height: .5em; fill: var(--soft); }
+  .stats { margin: 6px 0 0; color: var(--soft); font-size: 15px; }
+  .stats b { color: var(--text); font-weight: 600; }
+  .socials { display: flex; gap: 10px; }
+  .socials a { width: 44px; height: 44px; border-radius: 50%; background: var(--raise-2); display: grid; place-items: center; transition: background .15s ease; }
+  .socials a:hover { background: var(--kale); }
+  .socials a:hover svg { fill: var(--bg); }
+  .socials svg { width: 20px; height: 20px; fill: var(--text); }
+
+  .tabs { border-bottom: 1px solid var(--line); margin-top: 18px; }
+  .tabs nav { display: flex; gap: 4px; overflow-x: auto; }
+  .tabs a { flex: none; text-decoration: none; font-weight: 600; font-size: 16px; color: var(--soft); padding: 12px 14px 14px; border-bottom: 3px solid transparent; }
+  .tabs a:hover { color: var(--text); }
+  .tabs a[aria-current="page"] { color: var(--text); border-color: var(--text); }
+
+  /* Intro + controls */
+  .intro { display: flex; justify-content: space-between; align-items: end; gap: 24px; flex-wrap: wrap; padding: 30px 0 22px; }
+  .intro h2 { margin: 0; font-weight: 800; font-size: clamp(30px, 3.4vw, 44px); letter-spacing: -0.02em; line-height: 1.05; }
+  .intro p { margin: 8px 0 0; font-family: var(--body); color: var(--soft); font-size: 17px; max-width: 56ch; }
+  .chips { display: flex; gap: 8px; flex-wrap: wrap; }
+  .chip { border: 0; border-radius: 8px; padding: 7px 13px; font-weight: 600; font-size: 14px; background: var(--raise-2); }
+  .chip:hover { background: var(--line); }
+  .chip[aria-pressed="true"] { background: var(--text); color: var(--bg); }
+
+  /* Grid */
+  .grid { display: grid; grid-template-columns: repeat(var(--cols, 4), minmax(0, 1fr)); gap: 16px; padding-bottom: 72px; }
+  .grid.big { --cols: 2; gap: 22px; }
+  .tile { position: relative; padding: 0; border: 0; border-radius: 10px; overflow: hidden; aspect-ratio: 16 / 9; background: var(--raise-2); }
+  .tile img { width: 100%; height: 100%; object-fit: cover; transition: transform .25s ease; }
+  .tile:hover img { transform: scale(1.04); }
+  .tile .n { position: absolute; right: 6px; bottom: 6px; background: rgba(0,0,0,.8); color: #fff; font-size: 12px; font-weight: 600; padding: 1px 6px; border-radius: 4px; opacity: 0; transition: opacity .15s ease; }
+  .tile:hover .n, .tile:focus-visible .n { opacity: 1; }
+
+  /* Contact strip */
+  .cta { background: var(--kale); color: var(--bg); }
+  .cta .wrap { display: flex; justify-content: space-between; align-items: center; gap: 20px; flex-wrap: wrap; padding: 40px 0; }
+  .cta h2 { margin: 0; font-weight: 800; font-size: clamp(26px, 3vw, 38px); letter-spacing: -0.02em; }
+  .cta .pill { background: var(--bg); color: var(--text); font-size: 16px; padding: 12px 22px; }
+  .cta .pill:hover { background: var(--raise-2); }
+  footer { color: var(--mute); font-size: 14px; }
+  footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 16px; padding: 24px 0; }
+  footer a { color: var(--text); text-decoration: none; }
+  footer a:hover { color: var(--kale); }
+
+  /* Viewer */
+  dialog { border: 0; padding: 0; background: transparent; width: min(1200px, 94vw); max-width: none; overflow: visible; }
+  dialog::backdrop { background: rgba(8, 9, 5, .93); }
+  dialog img { width: 100%; aspect-ratio: 16 / 9; object-fit: contain; border-radius: 10px; background: #000; }
+  .vbar { display: flex; justify-content: space-between; align-items: center; margin-top: 12px; color: var(--soft); font-weight: 600; }
+  .vbtns { display: flex; gap: 8px; }
+  .vbtn { width: 46px; height: 46px; border-radius: 50%; border: 0; background: var(--raise-2); display: grid; place-items: center; }
+  .vbtn:hover { background: var(--line); }
+  .vbtn svg { width: 22px; height: 22px; stroke: var(--text); stroke-width: 2.4; fill: none; }
+
+  @media (max-width: 1000px) { .grid { --cols: 3; } }
+  @media (max-width: 700px) {
+    .chead { grid-template-columns: auto minmax(0, 1fr); }
+    .socials { grid-column: 1 / -1; }
+    .grid, .grid.big { --cols: 1; gap: 12px; }
+    .chips { display: none; }
+  }
+  @media (prefers-reduced-motion: reduce) { .tile img, .tile .n { transition: none; } }
+</style>
+</head>
+<body>
+
+<header class="bar">
+  <div class="wrap">
+    <a class="brand" href="index.html"><span class="leaf" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M6 26C6 14 14 6 27 5c-1 13-9 21-21 21z" fill="#12140D"/></svg></span>KaleTheSalad</a>
+    <a class="pill kale" href="index.html#contact">Hire me</a>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+    <section class="chead" aria-label="About Cale Cullen">
+      <div class="avatar" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M6 26C6 14 14 6 27 5c-1 13-9 21-21 21z" fill="#12140D"/></svg></div>
+      <div>
+        <h1>Cale Cullen <svg viewBox="0 0 24 24" role="img" aria-label="Verified"><path d="M12 2a10 10 0 100 20 10 10 0 000-20zm-1.5 14.5l-4-4 1.4-1.4 2.6 2.6 5.6-5.6 1.4 1.4-7 7z"/></svg></h1>
+        <p class="stats"><b>@KaleTheSalad_</b> · Video editor &amp; thumbnail artist · Canada</p>
+      </div>
+      <nav class="socials" aria-label="Social links">
+        <a href="https://twitter.com/KaleTheSalad_" target="_blank" rel="noopener" aria-label="Twitter / X"><svg viewBox="0 0 24 24"><path d="M18.2 2.3h3.4l-7.4 8.4 8.7 11.5h-6.8l-5.3-7-6.1 7H1.3l7.9-9L.9 2.3h7l4.8 6.3 5.5-6.3zm-1.2 17.9h1.9L7.1 4.2H5.1l11.9 16z"/></svg></a>
+        <a href="https://www.twitch.tv/KaleTheSalad" target="_blank" rel="noopener" aria-label="Twitch"><svg viewBox="0 0 24 24"><path d="M4.3 2L3 5.4v13.8h4.6V22h2.6l2.8-2.8h3.7l5.3-5.3V2H4.3zm15.4 11L16.6 16h-4.6l-2.8 2.8V16H5.4V3.8h14.3V13zM16.6 7v5.4h-1.8V7h1.8zm-4.9 0v5.4H9.9V7h1.8z"/></svg></a>
+        <a href="mailto:kalethesalad.business@gmail.com?subject=Thumbnail%20inquiry" aria-label="Email kalethesalad.business@gmail.com"><svg viewBox="0 0 24 24"><path d="M3 5h18v14H3V5zm2 2v.5l7 4.5 7-4.5V7H5zm14 2.8l-7 4.5-7-4.5V17h14V9.8z"/></svg></a>
+      </nav>
+    </section>
+
+    <div class="tabs">
+      <nav aria-label="Pages">
+        <a href="index.html">Home</a>
+        <a href="thumbnails.html" aria-current="page">Thumbnails</a>
+        <a href="photography.html">Photography</a>
+        <a href="index.html#contact">Contact</a>
+      </nav>
+    </div>
+
+    <div class="intro">
+      <div>
+        <h2>Thumbnails</h2>
+        <p id="count">Designs made for YouTube creators. Click any one to see it full size.</p>
+      </div>
+      <div class="chips" role="group" aria-label="Grid size">
+        <button class="chip" type="button" data-size="small" aria-pressed="true">Grid</button>
+        <button class="chip" type="button" data-size="big" aria-pressed="false">Large</button>
+      </div>
+    </div>
+
+    <div class="grid" id="grid"></div>
+  </div>
+
+  <section class="cta">
+    <div class="wrap">
+      <h2>Need thumbnails for your channel?</h2>
+      <a class="pill" href="mailto:kalethesalad.business@gmail.com?subject=Thumbnail%20inquiry">Email me</a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>&copy; <span id="yr"></span> Cale Cullen</span>
+    <a href="#">Back to top</a>
+  </div>
+</footer>
+
+<dialog id="viewer" aria-label="Thumbnail viewer">
+  <img id="vImg" alt="">
+  <div class="vbar">
+    <span id="vCount"></span>
+    <div class="vbtns">
+      <button class="vbtn" type="button" id="vPrev" aria-label="Previous thumbnail"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <button class="vbtn" type="button" id="vNext" aria-label="Next thumbnail"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+      <button class="vbtn" type="button" id="vClose" aria-label="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    </div>
+  </div>
+</dialog>
+
+<script>
+{
+  /* ---------- Your thumbnails ----------
+     Each entry is an image ID from Wix. To add a new one, add a full image link
+     or a file name you've uploaded to the repo (like "thumbs/new.png"). */
+  const THUMBS = [
+    "970c9a034d6c493cbefd7423e2fb22af","cda4754f69344bf1b9ea34a1813d02f8","39ba671a437242beb159eaf28f793ea6",
+    "51b5e6debcb34b9e96b406aea4bdd244","03e67cc7364b4c3faecd89dff84c4b9c","1f386d149913404696d5aa41d5835a98",
+    "e6b6ec10f10a4c0786c9d9c01038a923","c1988d31ea5a4df8ae4ddfb93ebabbeb","40ee9c70d0a445f8b3a462a7afbe8913",
+    "faefa4722496413493a41e96c742b996","3dd4d21b7bfb43f7934392d0342a95a1","4b1661910f3240428da385f4aa2d3aa0",
+    "8dc11e4c5a024e29b00d5dd2db1ee328","7fee5098097d4b0a958fdd1e06068300","c319b121778d4ec6b6e83a0a13671405",
+    "1df6462989594cde90a4f8379c032d92","28052eb2696b4943b03a9a1e04d02848","2f499d21347c4fbb818fe5ee8505ce70",
+    "0df4825bad344bf5bce528f87b661671","57ff02c9c6824fb2b80ec85c2b0f2d6d","eb004ef975254d3b93a4982511a547dd",
+    "f75c09cd0b6748038f488d92cd348360","e4ccaab83ff849dea02669b9ed136308","079d48c62ce445cd92ab8455c8cd5dad",
+    "81c5298c6caa4c429a7a65dc43cc84eb","93a2c31f188c4c7dbc49d6ecfdc45351","6067959fc4a54142af464327b2fc6683",
+    "2107595aaaf146f29fb4300ade725aea","cded37269d244a209684da9d3360f036","7853efed810245a88c21b98624187d69",
+    "d6748c9db018474384d90d313fcb1586","b523437771374152814d2a4cebffdcaf","1792cc3985ec4144b08638c39da3a6b5",
+    "b6cb789a5f4e4eb7a4acaf2b39e05fa6","aabdcd47eeb84429b2527f6b0ccbe163","e3f667b197724388baf8eeb82a4ee0df",
+    "8c722bded8464cb8a58d5ab946ccead9","dc6f4151d9c84f28b23f606749099fbb","3d095988ef204eba86fa13d5933e996a",
+    "3ecf7307d293489ca1f8b87fd9e42989","b7b70a8c426b4d468c7aa18fd8e30a8f","bd7363cebd6a44ef8e43969ec5b661fa",
+    "0d1994e92dce4e7da5f09b6a43616e61","c176647db7e44a528dfe09fe098dcc9f","1188d40fcb404103a58f50a80b9a1298",
+    "5da95fdf4d6d4eec80f281a5e2bfe9d2","90c88f1ea31e44bf86d66239933aead8","0dc12eed08004d1ea78ecad899b3aca0",
+    "26471bc960524e069d8daa8e7fb0cd7b","15c57d8ad361473596e28596808a82e5","9a4f7a850290413595ebb771ea5d520e"
+  ];
+
+  const src = (t, w, h) => (t.includes("/") || t.includes(".")) ? t : "https://static.wixstatic.com/media/aefc72_" + t + "~mv2.png/v1/fill/w_" + w + ",h_" + h + ",al_c,q_85,enc_auto/t.png";
+  const grid = document.getElementById("grid");
+  document.getElementById("count").textContent = THUMBS.length + " designs made for YouTube creators. Click any one to see it full size.";
+  grid.innerHTML = THUMBS.map((t, i) =>
+    '<button class="tile" type="button" data-i="' + i + '" aria-label="View thumbnail ' + (i + 1) + ' full size">' +
+    '<img src="' + src(t, 640, 360) + '" alt="" loading="' + (i < 8 ? "eager" : "lazy") + '"><span class="n">' + (i + 1) + '</span></button>').join("");
+
+  // Grid size chips
+  document.querySelectorAll(".chip").forEach(c => c.addEventListener("click", () => {
+    document.querySelectorAll(".chip").forEach(x => x.setAttribute("aria-pressed", String(x === c)));
+    grid.classList.toggle("big", c.dataset.size === "big");
+  }));
+
+  // Viewer
+  const viewer = document.getElementById("viewer"), vImg = document.getElementById("vImg"), vCount = document.getElementById("vCount");
+  let cur = 0;
+  const show = i => {
+    cur = (i + THUMBS.length) % THUMBS.length;
+    vImg.src = src(THUMBS[cur], 1280, 720);
+    vImg.alt = "Thumbnail " + (cur + 1);
+    vCount.textContent = (cur + 1) + " of " + THUMBS.length;
+  };
+  grid.addEventListener("click", e => {
+    const b = e.target.closest(".tile");
+    if (!b) return;
+    show(+b.dataset.i);
+    viewer.showModal();
+  });
+  document.getElementById("vPrev").addEventListener("click", () => show(cur - 1));
+  document.getElementById("vNext").addEventListener("click", () => show(cur + 1));
+  document.getElementById("vClose").addEventListener("click", () => viewer.close());
+  viewer.addEventListener("click", e => { if (e.target === viewer) viewer.close(); });
+  viewer.addEventListener("keydown", e => {
+    if (e.key === "ArrowLeft") show(cur - 1);
+    if (e.key === "ArrowRight") show(cur + 1);
+  });
+
+  document.getElementById("yr").textContent = new Date().getFullYear();
+}
+</script>
+</body>
+</html>
