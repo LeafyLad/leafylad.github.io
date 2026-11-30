@@ -65,7 +65,7 @@
   .banner .tag { margin: 12px 0 0; font-weight: 600; font-size: clamp(14px, 1.6vw, 20px); color: var(--kale); }
 
   /* ---------- Channel header ---------- */
-  .chead { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: clamp(20px, 3vw, 36px); align-items: center; padding: clamp(36px, 5vw, 64px) 0 8px; }
+  .chead { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: clamp(20px, 3vw, 36px); align-items: center; padding: clamp(36px, 5vw, 64px) 0 8px; }
   .avatar { width: clamp(96px, 14vw, 184px); aspect-ratio: 1; border-radius: 50%; background: var(--kale); display: grid; place-items: center; box-shadow: 0 0 0 4px var(--bg), 0 0 0 6px var(--line); }
   .avatar svg { width: 56%; height: 56%; }
   .chead h1 { margin: 0; font-weight: 800; font-size: clamp(36px, 5vw, 64px); line-height: 1.05; letter-spacing: -0.02em; display: flex; align-items: center; gap: 10px; }
@@ -78,6 +78,11 @@
   .links { margin: 6px 0 0; font-size: 15px; font-weight: 600; }
   .links a { color: #8FC9FF; text-decoration: none; }
   .links a:hover { text-decoration: underline; }
+  .socials { display: flex; gap: 10px; align-self: start; margin-top: 12px; }
+  .socials a { width: 48px; height: 48px; border-radius: 50%; background: var(--raise-2); display: grid; place-items: center; transition: background .15s ease; }
+  .socials a:hover { background: var(--kale); }
+  .socials a:hover svg { fill: var(--bg); }
+  .socials svg { width: 22px; height: 22px; fill: var(--text); }
   .actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
 
   /* About drawer (the "...more") */
@@ -173,6 +178,7 @@
   }
   @media (max-width: 700px) {
     .chead { grid-template-columns: 1fr; gap: 14px; }
+    .socials { margin-top: 0; }
     .row { grid-auto-columns: 78%; }
     .arrows { display: none; }
     .bar .pill { padding: 8px 14px; }
@@ -203,7 +209,6 @@
         <h1>KaleTheSalad <svg viewBox="0 0 24 24" role="img" aria-label="Verified"><path d="M12 2a10 10 0 100 20 10 10 0 000-20zm-1.5 14.5l-4-4 1.4-1.4 2.6 2.6 5.6-5.6 1.4 1.4-7 7z"/></svg></h1>
         <p class="stats"><b>@KaleTheSalad_</b> · Video editor · 5+ years editing · Canada</p>
         <p class="about">Long-form edits, stream highlights and Shorts for gaming creators. <button type="button" id="moreBtn" aria-expanded="false" aria-controls="drawer">...more</button></p>
-        <p class="links"><a href="https://twitter.com/KaleTheSalad_" target="_blank" rel="noopener">twitter.com/KaleTheSalad_</a> and <a href="#contact">2 more links</a></p>
         <div class="actions">
           <a class="pill go" href="#contact">Hire me</a>
           <a class="pill" href="mailto:kalethesalad.business@gmail.com?subject=Editing%20inquiry"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v14H3V5zm2 2v.5l7 4.5 7-4.5V7H5zm14 2.8l-7 4.5-7-4.5V17h14V9.8z"/></svg>Email</a>
@@ -225,6 +230,11 @@
           </ul>
         </div>
       </div>
+      <nav class="socials" aria-label="Social links">
+        <a href="https://twitter.com/KaleTheSalad_" target="_blank" rel="noopener" aria-label="Twitter / X"><svg viewBox="0 0 24 24"><path d="M18.2 2.3h3.4l-7.4 8.4 8.7 11.5h-6.8l-5.3-7-6.1 7H1.3l7.9-9L.9 2.3h7l4.8 6.3 5.5-6.3zm-1.2 17.9h1.9L7.1 4.2H5.1l11.9 16z"/></svg></a>
+        <a href="https://www.twitch.tv/KaleTheSalad" target="_blank" rel="noopener" aria-label="Twitch"><svg viewBox="0 0 24 24"><path d="M4.3 2L3 5.4v13.8h4.6V22h2.6l2.8-2.8h3.7l5.3-5.3V2H4.3zm15.4 11L16.6 16h-4.6l-2.8 2.8V16H5.4V3.8h14.3V13zM16.6 7v5.4h-1.8V7h1.8zm-4.9 0v5.4H9.9V7h1.8z"/></svg></a>
+        <a href="mailto:kalethesalad.business@gmail.com?subject=Editing%20inquiry" aria-label="Email kalethesalad.business@gmail.com"><svg viewBox="0 0 24 24"><path d="M3 5h18v14H3V5zm2 2v.5l7 4.5 7-4.5V7H5zm14 2.8l-7 4.5-7-4.5V17h14V9.8z"/></svg></a>
+      </nav>
     </section>
 
     <div class="tabs">
