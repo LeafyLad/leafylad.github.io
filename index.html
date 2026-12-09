@@ -108,7 +108,9 @@
   /* Editing playlist: newest edit plays big, the rest stack beside it like a YouTube playlist */
   .pl { background: var(--raise); border-radius: 14px; overflow: hidden; display: flex; flex-direction: column; align-self: stretch; height: 0; min-height: 100%; }
   .plhead { padding: 14px 16px; border-bottom: 1px solid var(--line); display: flex; justify-content: space-between; align-items: baseline; }
-  .plhead b { font-size: 21px; }
+  .plhead a { font-size: 21px; font-weight: 700; text-decoration: none; }
+  .shead h2 a { color: inherit; text-decoration: none; }
+  .plhead a:hover, .shead h2 a:hover { color: var(--red); text-decoration: none; }
   .plhead span { color: var(--mute); font-family: var(--m); font-size: 13px; }
   .pllist { display: grid; align-content: start; gap: 2px; padding: 6px; flex: 1; min-height: 0; overflow-y: auto; scrollbar-width: thin; scrollbar-color: #444 transparent; }
   .pli { display: grid; grid-template-columns: 20px 150px minmax(0, 1fr); gap: 10px; align-items: center; text-align: left; background: none; border: 0; color: inherit; font: inherit; padding: 6px; border-radius: 10px; cursor: pointer; }
@@ -212,18 +214,18 @@
   </section>
 
   <section class="sec" id="editing" data-mark>
-    <div class="shead"><h2>Editing</h2><span class="rule"></span><span></span></div>
+    <div class="shead"><h2><a href="editing.html">Editing</a></h2><span class="rule"></span><a href="editing.html">See all edits</a></div>
     <div class="ed">
       <button class="feat wipe" type="button" id="feat"></button>
       <div class="pl">
-        <div class="plhead"><b>Recent edits</b><span id="plPos">1 / 5</span></div>
+        <div class="plhead"><a href="editing.html">Recent edits</a><span id="plPos">1 / 5</span></div>
         <div class="pllist" id="list"></div>
       </div>
     </div>
   </section>
 
   <section class="sec" id="thumbnails" data-mark>
-    <div class="shead"><h2>Thumbnails</h2><span class="rule"></span><a href="thumbnails.html">See all thumbnails</a></div>
+    <div class="shead"><h2><a href="thumbnails.html">Thumbnails</a></h2><span class="rule"></span><a href="thumbnails.html">See all thumbnails</a></div>
     <div class="thumbs">
       <a href="thumbnails.html" class="wipe"><img class="wx" data-id="970c9a034d6c493cbefd7423e2fb22af" alt=""></a>
       <a href="thumbnails.html" class="wipe"><img class="wx" data-id="7fee5098097d4b0a958fdd1e06068300" alt=""></a>
