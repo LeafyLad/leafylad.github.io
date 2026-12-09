@@ -35,10 +35,10 @@
   .intro .wall .row:nth-child(even) { animation-duration: 125s; }
   .intro .wall img { flex: none; width: 300px; aspect-ratio: 16/9; object-fit: cover; border-radius: 6px; filter: brightness(.42) grayscale(.3); }
   @keyframes slide { to { transform: translateX(-50%); } }
-  .intro .shade { position: absolute; inset: 0; background: linear-gradient(90deg, rgba(11,11,11,.92) 0%, rgba(11,11,11,.75) 55%, rgba(11,11,11,.25)), linear-gradient(0deg, var(--bg) 0%, transparent 18%); }
+  .intro .shade { position: absolute; inset: 0; background: linear-gradient(90deg, rgba(11,11,11,.92) 0%, rgba(11,11,11,.7) 55%, rgba(11,11,11,.8)), linear-gradient(0deg, var(--bg) 0%, transparent 18%); }
   .intro .inner { position: relative; width: min(1400px, 100% - 64px); margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 48px; padding: 60px 0; }
   .intro .left { display: flex; align-items: center; gap: 64px; }
-  .intro .stats { flex: none; display: grid; gap: 22px; text-align: right; }
+  .intro .stats { flex: none; display: grid; gap: 22px; text-align: right; filter: drop-shadow(0 2px 14px #000); }
   .intro .stats b { display: block; font: 900 96px/.85 "Big Shoulders Display", Arial, sans-serif; }
   .intro .stats b i { color: var(--red); font-style: normal; }
   .intro .stats span { font-size: 19px; font-weight: 700; color: var(--soft); }
