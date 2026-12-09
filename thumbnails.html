@@ -55,23 +55,43 @@
   .tabs a:hover { color: var(--text); }
   .tabs a[aria-current="page"] { color: var(--text); border-color: var(--text); }
 
-  /* Intro + controls */
-  .intro { display: flex; justify-content: space-between; align-items: end; gap: 24px; flex-wrap: wrap; padding: 30px 0 22px; }
+  /* Intro + category chips */
+  .intro { padding: 30px 0 18px; }
   .intro h2 { margin: 0; font-weight: 800; font-size: clamp(30px, 3.4vw, 44px); letter-spacing: -0.02em; line-height: 1.05; }
-  .intro p { margin: 8px 0 0; font-family: var(--body); color: var(--soft); font-size: 17px; max-width: 56ch; }
-  .chips { display: flex; gap: 8px; flex-wrap: wrap; }
-  .chip { border: 0; border-radius: 8px; padding: 7px 13px; font-weight: 600; font-size: 14px; background: var(--raise-2); }
+  .intro p { margin: 8px 0 0; font-family: var(--body); color: var(--soft); font-size: 17px; max-width: 60ch; }
+  .chips { position: sticky; top: 60px; z-index: 20; display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; padding: 12px 0; background: var(--bg); }
+  .chips::-webkit-scrollbar { display: none; }
+  .chip { flex: none; border: 0; border-radius: 8px; padding: 8px 14px; font-weight: 600; font-size: 14.5px; background: var(--raise-2); }
   .chip:hover { background: var(--line); }
   .chip[aria-pressed="true"] { background: var(--text); color: var(--bg); }
+  .chip span { color: var(--mute); font-weight: 500; margin-left: 4px; }
+  .chip[aria-pressed="true"] span { color: #555A48; }
 
-  /* Grid */
-  .grid { display: grid; grid-template-columns: repeat(var(--cols, 4), minmax(0, 1fr)); gap: 16px; padding-bottom: 72px; }
-  .grid.big { --cols: 2; gap: 22px; }
-  .tile { position: relative; padding: 0; border: 0; border-radius: 10px; overflow: hidden; aspect-ratio: 16 / 9; background: var(--raise-2); }
+  /* Shelves (All view) */
+  .shelf { padding: 22px 0 26px; border-bottom: 1px solid var(--line); }
+  .shelf:last-child { border-bottom: 0; }
+  .shelf-head { display: flex; align-items: baseline; gap: 14px; margin-bottom: 14px; }
+  .shelf-head h3 { margin: 0; font-weight: 700; font-size: 21px; }
+  .shelf-head p { margin: 0; color: var(--mute); font-size: 14px; }
+  .arrows { display: flex; gap: 8px; margin-left: 14px; }
+  .arrows button { width: 36px; height: 36px; border-radius: 50%; border: 0; background: var(--raise-2); display: grid; place-items: center; }
+  .arrows button:hover { background: var(--line); }
+  .arrows svg { width: 18px; height: 18px; stroke: var(--text); fill: none; stroke-width: 2.4; }
+  .see { margin-left: auto; flex: none; background: none; border: 0; padding: 0; font-weight: 600; font-size: 15px; color: var(--kale); }
+  .see:hover { text-decoration: underline; }
+  .row { display: grid; grid-auto-flow: column; grid-auto-columns: calc((100% - 3 * 14px) / 4); gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
+  .row::-webkit-scrollbar { display: none; }
+  .row > * { scroll-snap-align: start; }
+  .featured .row { grid-auto-columns: calc((100% - 14px) / 2); }
+
+  /* Grid (single category view) */
+  .grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; padding: 18px 0 8px; }
+  .catdesc { margin: 18px 0 0; color: var(--soft); font-family: var(--body); font-size: 17px; }
+
+  .tile { position: relative; display: block; width: 100%; padding: 0; border: 0; border-radius: 10px; overflow: hidden; aspect-ratio: 16 / 9; background: var(--raise-2); }
   .tile img { width: 100%; height: 100%; object-fit: cover; transition: transform .25s ease; }
   .tile:hover img { transform: scale(1.04); }
-  .tile .n { position: absolute; right: 6px; bottom: 6px; background: rgba(0,0,0,.8); color: #fff; font-size: 12px; font-weight: 600; padding: 1px 6px; border-radius: 4px; opacity: 0; transition: opacity .15s ease; }
-  .tile:hover .n, .tile:focus-visible .n { opacity: 1; }
+  #view { padding-bottom: 64px; }
 
   /* Contact strip */
   .cta { background: var(--kale); color: var(--bg); }
@@ -94,14 +114,19 @@
   .vbtn:hover { background: var(--line); }
   .vbtn svg { width: 22px; height: 22px; stroke: var(--text); stroke-width: 2.4; fill: none; }
 
-  @media (max-width: 1000px) { .grid { --cols: 3; } }
+  @media (max-width: 1000px) {
+    .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .row { grid-auto-columns: calc((100% - 2 * 14px) / 3); }
+  }
   @media (max-width: 700px) {
     .chead { grid-template-columns: auto minmax(0, 1fr); }
     .socials { grid-column: 1 / -1; }
-    .grid, .grid.big { --cols: 1; gap: 12px; }
-    .chips { display: none; }
+    .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+    .row, .featured .row { grid-auto-columns: 80%; }
+    .chips { top: 56px; }
+    .arrows, .shelf-head p { display: none; }
   }
-  @media (prefers-reduced-motion: reduce) { .tile img, .tile .n { transition: none; } }
+  @media (prefers-reduced-motion: reduce) { .tile img { transition: none; } }
 </style>
 </head>
 <body>
@@ -138,17 +163,11 @@
     </div>
 
     <div class="intro">
-      <div>
-        <h2>Thumbnails</h2>
-        <p id="count">Designs made for YouTube creators. Click any one to see it full size.</p>
-      </div>
-      <div class="chips" role="group" aria-label="Grid size">
-        <button class="chip" type="button" data-size="small" aria-pressed="true">Grid</button>
-        <button class="chip" type="button" data-size="big" aria-pressed="false">Large</button>
-      </div>
+      <h2>Thumbnails</h2>
+      <p id="count">Designs made for YouTube creators, sorted by the kind of video they were for. Click any one to see it full size.</p>
     </div>
-
-    <div class="grid" id="grid"></div>
+    <div class="chips" id="chips" role="group" aria-label="Filter thumbnails"></div>
+    <div id="view" aria-live="polite"></div>
   </div>
 
   <section class="cta">
@@ -203,41 +222,91 @@
     "26471bc960524e069d8daa8e7fb0cd7b","15c57d8ad361473596e28596808a82e5","9a4f7a850290413595ebb771ea5d520e"
   ];
 
+  /* ---------- How they're organized ----------
+     Numbers refer to positions in the list above (1 = first). Move a number to change its section. */
+  const FEATURED = [1, 14, 29, 2, 45, 20, 31, 4];
+  const GROUPS = [
+    { key: "patch", name: "Patch notes & balance", blurb: "Buffs, nerfs, reworks and season updates.", items: [4, 8, 11, 15, 19, 22, 23, 24, 28, 38, 41, 43, 48, 51] },
+    { key: "news", name: "News & commentary", blurb: "Developer news, community drama and opinion videos.", items: [7, 12, 13, 14, 16, 17, 18, 26, 29, 31, 32, 33, 34, 36, 46, 49, 50] },
+    { key: "guides", name: "Guides & tier lists", blurb: "Ranked guides, tier lists and how-to videos.", items: [5, 6, 10, 25, 30, 37, 39, 42, 47] },
+    { key: "heroes", name: "Hero spotlights", blurb: "Deep dives on a single hero.", items: [1, 2, 20, 21, 27, 40, 44, 45] },
+    { key: "variety", name: "Streams & variety", blurb: "Stream highlights and other games.", items: [3, 9, 35] }
+  ];
+
   const src = (t, w, h) => (t.includes("/") || t.includes(".")) ? t : "https://static.wixstatic.com/media/aefc72_" + t + "~mv2.png/v1/fill/w_" + w + ",h_" + h + ",al_c,q_85,enc_auto/t.png";
-  const grid = document.getElementById("grid");
-  document.getElementById("count").textContent = THUMBS.length + " designs made for YouTube creators. Click any one to see it full size.";
-  grid.innerHTML = THUMBS.map((t, i) =>
-    '<button class="tile" type="button" data-i="' + i + '" aria-label="View thumbnail ' + (i + 1) + ' full size">' +
-    '<img src="' + src(t, 640, 360) + '" alt="" loading="' + (i < 8 ? "eager" : "lazy") + '"><span class="n">' + (i + 1) + '</span></button>').join("");
+  const view = document.getElementById("view"), chips = document.getElementById("chips");
+  document.getElementById("count").textContent = THUMBS.length + " designs made for YouTube creators, sorted by the kind of video they were for. Click any one to see it full size.";
 
-  // Grid size chips
-  document.querySelectorAll(".chip").forEach(c => c.addEventListener("click", () => {
-    document.querySelectorAll(".chip").forEach(x => x.setAttribute("aria-pressed", String(x === c)));
-    grid.classList.toggle("big", c.dataset.size === "big");
-  }));
+  const tile = (n, list, big) =>
+    '<button class="tile" type="button" data-n="' + n + '" data-list="' + list + '" aria-label="View thumbnail full size">' +
+    '<img src="' + (big ? src(THUMBS[n - 1], 960, 540) : src(THUMBS[n - 1], 640, 360)) + '" alt="" loading="lazy"></button>';
 
-  // Viewer
+  const lists = { featured: FEATURED, all: THUMBS.map((t, i) => i + 1) };
+  GROUPS.forEach(g => { lists[g.key] = g.items; });
+
+  // Chips
+  const chipData = [{ key: "all", name: "All" }].concat(GROUPS);
+  chips.innerHTML = chipData.map(c =>
+    '<button class="chip" type="button" data-key="' + c.key + '" aria-pressed="' + (c.key === "all") + '">' + c.name +
+    (c.key === "all" ? "" : "<span>" + c.items.length + "</span>") + '</button>').join("");
+
+  function renderAll() {
+    let html = '<section class="shelf featured"><div class="shelf-head"><h3>Featured</h3><p>A few favourites</p></div><div class="row">' +
+      FEATURED.map(n => tile(n, "featured", true)).join("") + '</div></section>';
+    GROUPS.forEach(g => {
+      html += '<section class="shelf"><div class="shelf-head"><h3>' + g.name + '</h3><p>' + g.items.length + ' designs</p>' +
+        '<button class="see" type="button" data-key="' + g.key + '">See all</button></div><div class="row">' +
+        g.items.map(n => tile(n, g.key, false)).join("") + '</div></section>';
+    });
+    view.innerHTML = html;
+    view.querySelectorAll(".shelf").forEach(sh => {
+      const row = sh.querySelector(".row"), head = sh.querySelector(".shelf-head");
+      if (!head.querySelector(".see")) { const sp = document.createElement("span"); sp.style.marginLeft = "auto"; head.appendChild(sp); }
+      const a = document.createElement("div");
+      a.className = "arrows";
+      a.innerHTML = '<button type="button" aria-label="Scroll left"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><button type="button" aria-label="Scroll right"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>';
+      head.appendChild(a);
+      const [l, r] = a.querySelectorAll("button");
+      l.addEventListener("click", () => row.scrollBy({ left: -row.clientWidth * 0.9, behavior: "smooth" }));
+      r.addEventListener("click", () => row.scrollBy({ left: row.clientWidth * 0.9, behavior: "smooth" }));
+    });
+  }
+  function renderGroup(key) {
+    const g = GROUPS.find(x => x.key === key);
+    view.innerHTML = '<p class="catdesc">' + g.blurb + '</p><div class="grid">' + g.items.map(n => tile(n, key, false)).join("") + '</div>';
+  }
+  function select(key, scroll) {
+    chips.querySelectorAll(".chip").forEach(c => c.setAttribute("aria-pressed", String(c.dataset.key === key)));
+    if (key === "all") renderAll(); else renderGroup(key);
+    if (scroll) chips.scrollIntoView({ block: "start" });
+  }
+  chips.addEventListener("click", e => { const c = e.target.closest(".chip"); if (c) select(c.dataset.key, false); });
+  view.addEventListener("click", e => { const s = e.target.closest(".see"); if (s) select(s.dataset.key, true); });
+  select("all", false);
+
+  // Viewer: arrows move through the section the thumbnail was opened from
   const viewer = document.getElementById("viewer"), vImg = document.getElementById("vImg"), vCount = document.getElementById("vCount");
-  let cur = 0;
-  const show = i => {
-    cur = (i + THUMBS.length) % THUMBS.length;
-    vImg.src = src(THUMBS[cur], 1280, 720);
-    vImg.alt = "Thumbnail " + (cur + 1);
-    vCount.textContent = (cur + 1) + " of " + THUMBS.length;
+  let curList = lists.all, pos = 0;
+  const show = p => {
+    pos = (p + curList.length) % curList.length;
+    vImg.src = src(THUMBS[curList[pos] - 1], 1280, 720);
+    vImg.alt = "Thumbnail " + curList[pos];
+    vCount.textContent = (pos + 1) + " of " + curList.length;
   };
-  grid.addEventListener("click", e => {
+  view.addEventListener("click", e => {
     const b = e.target.closest(".tile");
     if (!b) return;
-    show(+b.dataset.i);
+    curList = lists[b.dataset.list];
+    show(curList.indexOf(+b.dataset.n));
     viewer.showModal();
   });
-  document.getElementById("vPrev").addEventListener("click", () => show(cur - 1));
-  document.getElementById("vNext").addEventListener("click", () => show(cur + 1));
+  document.getElementById("vPrev").addEventListener("click", () => show(pos - 1));
+  document.getElementById("vNext").addEventListener("click", () => show(pos + 1));
   document.getElementById("vClose").addEventListener("click", () => viewer.close());
   viewer.addEventListener("click", e => { if (e.target === viewer) viewer.close(); });
   viewer.addEventListener("keydown", e => {
-    if (e.key === "ArrowLeft") show(cur - 1);
-    if (e.key === "ArrowRight") show(cur + 1);
+    if (e.key === "ArrowLeft") show(pos - 1);
+    if (e.key === "ArrowRight") show(pos + 1);
   });
 
   document.getElementById("yr").textContent = new Date().getFullYear();
