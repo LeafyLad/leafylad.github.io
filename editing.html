@@ -119,6 +119,12 @@
   .sh .ph i svg { width: 12px; fill: #fff; margin-left: 2px; }
   .sh b { display: block; font-size: 17px; margin-top: 9px; }
   .sh small { color: var(--mute); font-size: 14px; }
+  .sh .ph.real { width: 100%; padding: 0; border: 0; overflow: hidden; cursor: pointer; background: #000; }
+  .sh .ph.real img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform .3s; }
+  .sh .ph.real:hover img { transform: scale(1.05); }
+  .sh .ph.real iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+  .sh .ph.real i { z-index: 1; }
+  .sh b { line-height: 1.2; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
   .sright { display: flex; gap: 14px; align-items: center; }
   .expand { font: 700 15px var(--d); background: #fff; color: #0B0B0B; border: 0; border-radius: 999px; padding: 8px 16px; cursor: pointer; }
   .shelf.open { flex-wrap: wrap; overflow: visible; row-gap: 26px; }
@@ -158,7 +164,7 @@
   </section>
 
   <section class="sec" id="shorts" data-mark>
-    <div class="shead"><h2>Shorts</h2><span class="rule"></span><span class="cnt">coming soon</span></div>
+    <div class="shead"><h2>Shorts</h2><span class="rule"></span><span class="cnt" id="shortcnt"></span></div>
     <div class="shelf" id="srow"></div>
   </section>
 
@@ -217,7 +223,23 @@
   });
   /* The Show less button under the grid folds it back up and returns to the top of All edits */
   document.getElementById("collapse").addEventListener("click", () => expand.click());
-  document.getElementById("srow").innerHTML = Array.from({ length: 7 }, (_, i) => '<div class="sh"><div class="ph">SHORT<i>' + PLAY + '</i></div><b>Short title ' + (i + 1) + '</b><small>Channel · Month</small></div>').join("");
+  /* Shorts, in the order Cale picked: id, title, channel, month */
+  const SHORTS = [
+    ["6mhYiddEr9o", "We played Pokemon Pictionary but the artists don’t know how to draw...", "Saints Gaming", "Aug 2025"],
+    ["4crka0FbgGU", "We tested our Rocket League team’s synergy playing PEAK together 😬…", "Saints Gaming", "Oct 2025"],
+    ["grjnzkR0tIE", "We had our Overwatch team draw Halloween skins from memory 🎨", "Saints Gaming", "Nov 2025"],
+    ["Uj43rGUDJho", "Our top laner ranks how good LoL Ults would be in real life!", "Saints Gaming", "Oct 2026"],
+    ["Mv85guxZrfg", "If you're not following after this one...", "YourOverwatch", "Apr 2024"],
+    ["167TbwBn_aY", "Am I Plat?", "YourOverwatch", "Apr 2024"]
+  ];
+  const srow = document.getElementById("srow");
+  document.getElementById("shortcnt").textContent = SHORTS.length + " shorts";
+  srow.innerHTML = SHORTS.map((e, i) => '<div class="sh"><button class="ph real" type="button" data-i="' + i + '" aria-label="Play ' + e[1] + '"><img src="' + yt(e[0], "hqdefault") + '" alt="" loading="lazy"><i>' + PLAY + '</i></button><b>' + e[1] + '</b><small>' + e[2] + ' · ' + e[3] + '</small></div>').join("");
+  srow.addEventListener("click", ev => {
+    const b = ev.target.closest(".ph.real"); if (!b || b.querySelector("iframe")) return;
+    const e = SHORTS[+b.dataset.i];
+    b.innerHTML = '<iframe src="https://www.youtube-nocookie.com/embed/' + e[0] + '?autoplay=1&rel=0" title="' + e[1] + '" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>';
+  });
 
   /* Carousel: loops, arrows, swipe, arrow keys; clicking the middle video plays it */
   const cf = document.getElementById("cf"), dots = document.getElementById("dots");
