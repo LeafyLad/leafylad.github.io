@@ -30,11 +30,18 @@
 
   /* Intro: a slow-moving wall of his thumbnails behind, his photo with a motion trail, then his name */
   .intro { position: relative; overflow: hidden; margin: 0 calc(50% - 50vw); min-height: calc(100vh - 96px); display: flex; align-items: center; }
-  .intro .wall { position: absolute; inset: -40px -10%; display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; transform: rotate(-4deg); animation: drift 40s linear infinite alternate; }
-  .intro .wall img { width: 100%; aspect-ratio: 16/9; object-fit: cover; border-radius: 6px; filter: brightness(.42) grayscale(.3); }
-  @keyframes drift { to { transform: rotate(-4deg) translateX(-8%); } }
+  .intro .wall { position: absolute; inset: -80px -20%; display: flex; flex-direction: column; gap: 12px; transform: rotate(-4deg); }
+  .intro .wall .row { display: flex; gap: 12px; padding-right: 12px; width: max-content; animation: slide 100s linear infinite; }
+  .intro .wall .row:nth-child(even) { animation-duration: 125s; }
+  .intro .wall img { flex: none; width: 300px; aspect-ratio: 16/9; object-fit: cover; border-radius: 6px; filter: brightness(.42) grayscale(.3); }
+  @keyframes slide { to { transform: translateX(-50%); } }
   .intro .shade { position: absolute; inset: 0; background: linear-gradient(90deg, rgba(11,11,11,.92) 0%, rgba(11,11,11,.75) 55%, rgba(11,11,11,.25)), linear-gradient(0deg, var(--bg) 0%, transparent 18%); }
-  .intro .inner { position: relative; width: min(1180px, 100% - 48px); margin: 0 auto; display: flex; align-items: center; gap: 64px; padding: 60px 0; }
+  .intro .inner { position: relative; width: min(1400px, 100% - 64px); margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 48px; padding: 60px 0; }
+  .intro .left { display: flex; align-items: center; gap: 64px; }
+  .intro .stats { flex: none; display: grid; gap: 22px; text-align: right; }
+  .intro .stats b { display: block; font: 900 96px/.85 "Big Shoulders Display", Arial, sans-serif; }
+  .intro .stats b i { color: var(--red); font-style: normal; }
+  .intro .stats span { font-size: 19px; font-weight: 700; color: var(--soft); }
   .intro .trail { position: relative; flex: none; width: 360px; height: 440px; }
   .intro .trail img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; }
   .intro .trail .g1 { transform: translate(-36px, 28px); opacity: .45; filter: grayscale(1) sepia(1) saturate(8) hue-rotate(-40deg) brightness(.7); }
@@ -44,8 +51,9 @@
   .intro h1 .dot { color: var(--red); margin-left: .06em; }
   .intro p { font-size: 21px; font-weight: 600; line-height: 1.45; max-width: 30ch; margin: 22px 0 30px; text-shadow: 0 2px 16px #000; }
   .btn.alt { background: #fff; color: #0B0B0B; }
-  @media (prefers-reduced-motion: reduce) { .intro .wall { animation: none; } }
-  @media (max-width: 860px) { .intro .inner { flex-direction: column; align-items: flex-start; gap: 36px; } .intro .trail { width: 240px; height: 290px; margin-left: 34px; } }
+  @media (prefers-reduced-motion: reduce) { .intro .wall .row { animation: none; } }
+  @media (max-width: 1100px) { .intro .inner { flex-direction: column; align-items: flex-start; } .intro .stats { display: flex; gap: 40px; text-align: left; } .intro .stats b { font-size: 64px; } }
+  @media (max-width: 860px) { .intro .left { flex-direction: column; align-items: flex-start; gap: 36px; } .intro .trail { width: 240px; height: 290px; margin-left: 34px; } .intro .stats { gap: 24px; } .intro .stats b { font-size: 48px; } }
   .links { display: flex; gap: 26px; font-weight: 700; font-size: 17px; }
   .links a { text-decoration: none; }
   .links a:first-child { color: var(--red); }
@@ -165,11 +173,18 @@
     <div class="wall" id="wall" aria-hidden="true"></div>
     <div class="shade"></div>
     <div class="inner">
-      <div class="trail"><img class="g1" src="avatar.jpg" alt=""><img class="g2" src="avatar.jpg" alt=""><img src="avatar.jpg" alt="Cale Cullen"></div>
-      <div class="txt">
-        <h1><span>Cale</span><br><span>Cul</span><span>len<i class="dot">.</i></span></h1>
-        <p>Video editor. I also make thumbnails and take photos.</p>
-        <div class="btns"><a class="btn" href="#editing">See my work</a><a class="btn alt" href="#contact">Get in touch</a></div>
+      <div class="left">
+        <div class="trail"><img class="g1" src="avatar.jpg" alt=""><img class="g2" src="avatar.jpg" alt=""><img src="avatar.jpg" alt="Cale Cullen"></div>
+        <div class="txt">
+          <h1><span>Cale</span><br><span>Cul</span><span>len<i class="dot">.</i></span></h1>
+          <p>Video editor. I also make thumbnails and take photos.</p>
+          <div class="btns"><a class="btn" href="#editing">See my work</a><a class="btn alt" href="#contact">Get in touch</a></div>
+        </div>
+      </div>
+      <div class="stats">
+        <div><b>14<i>+</i></b><span>videos edited</span></div>
+        <div><b>50<i>+</i></b><span>thumbnails made</span></div>
+        <div><b>3</b><span>channels worked with</span></div>
       </div>
     </div>
   </section>
@@ -215,7 +230,11 @@
   const WALL = ["AWOsm3NwO0U","zDSR3EO2J2Y","zPfVTy1YiPk","hE1gOMV7wck","bid8SBOJmvA","Vx4vONTPr4A","XZ75rT9Wjcg","PSjo3jdIXUc","wTyR1ZvBM08","HGeDYxFj2ok","jMjF32tjtbc","6q1bzi3dP8A","jDoTBPkLGxE","34cxBCFgdO8"].map(i => yt(i, "mqdefault"))
     .concat(["970c9a034d6c493cbefd7423e2fb22af","7fee5098097d4b0a958fdd1e06068300","cda4754f69344bf1b9ea34a1813d02f8"].map(i => W(i, 480, 270)));
   let wallHTML = "";
-  for (let k = 0; k < 40; k++) wallHTML += '<img src="' + WALL[(k * 7) % WALL.length] + '" alt="" loading="lazy">';
+  for (let r = 0; r < 6; r++) {
+    let row = "";
+    for (let k = 0; k < 9; k++) row += '<img src="' + WALL[(r * 5 + k * 3) % WALL.length] + '" alt="">';
+    wallHTML += '<div class="row">' + row + row + '</div>';
+  }
   document.getElementById("wall").innerHTML = wallHTML;
   const LIST = [["34cxBCFgdO8", "Saints Duo Queue Gameshow", "Saints Gaming · Oct 2026", "7:16"], ["6q1bzi3dP8A", "Saints Play Family Feud!", "Saints Gaming · Jan 2026", "12:55"], ["hE1gOMV7wck", "Blizzard is Fixing Everything Wrong with Overwatch 2", "YourOverwatch · Nov 2023", "25:34"]];
   document.getElementById("list").innerHTML = LIST.map(e => '<a class="li" href="https://www.youtube.com/watch?v=' + e[0] + '" target="_blank" rel="noopener"><span class="th wipe"><img src="' + yt(e[0], "mqdefault") + '" alt=""><i></i><s>' + e[3] + '</s></span><span><b>' + e[1] + '</b><small>' + e[2] + '</small></span></a>').join("");
