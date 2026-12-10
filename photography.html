@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Photography | Cale Cullen</title>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@800;900&family=Big+Shoulders+Text:wght@500;600;700;800&family=Literata:opsz,wght@7..72,400&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+  :root { --bg: #0B0B0B; --raise: #151515; --raise-2: #1F1F1F; --line: #2A2A2A; --text: #EDEBE6; --soft: #BDBDBD; --mute: #8C8C8C; --kale: #E0262B; --red: #E0262B;
+    --d: "Big Shoulders Text", Arial, sans-serif; --b: "Literata", Georgia, serif; --m: "JetBrains Mono", monospace; }
+  * { box-sizing: border-box; min-width: 0; }
+  html { scroll-behavior: smooth; scroll-padding-top: 80px; }
+  body { margin: 0; background: var(--bg); color: var(--text); font-family: var(--d); -webkit-font-smoothing: antialiased; }
+  img { display: block; max-width: 100%; }
+  a { color: inherit; }
+  .wrap { width: min(1180px, 100% - 48px); margin-inline: auto; }
+  .tc { font-family: var(--m); font-size: 13px; color: var(--mute); letter-spacing: .02em; }
+
+  /* Nav with a scroll playhead underneath */
+  .bar { position: sticky; top: 0; z-index: 40; background: rgba(11,11,11,.94); backdrop-filter: blur(8px); }
+  .bar .wrap { display: flex; align-items: center; justify-content: space-between; height: 64px; }
+  .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; font-weight: 700; font-size: 18px; }
+  .brand img { height: 26px; width: auto; }
+  .bar nav { display: flex; align-items: center; gap: 26px; font-weight: 600; font-size: 15px; }
+  .bar nav a { text-decoration: none; color: var(--soft); }
+  .bar nav a:not(.hire):hover { color: var(--red); }
+  .bar nav a.on { position: relative; color: var(--text); }
+  .bar nav a.on:not(.hire)::after { content: ""; position: absolute; left: 0; right: 0; bottom: -7px; height: 3px; border-radius: 2px; background: var(--red); }
+  .bar nav .hire.on { box-shadow: inset 0 0 0 2px #fff; }
+  .bar nav .hire { background: var(--kale); color: #fff; padding: 9px 18px; border-radius: 999px; }
+
+  .btns { display: flex; gap: 12px; flex-wrap: wrap; }
+  .btn { display: inline-flex; align-items: center; gap: 8px; text-decoration: none; font-weight: 700; font-size: 16px; padding: 13px 22px; border-radius: 999px; background: var(--kale); color: #fff; }
+  .btn.g { background: var(--raise-2); color: var(--text); }
+  .btn svg { width: 14px; height: 14px; fill: currentColor; }
+
+  .bar .wrap { height: 58px; }
+  .readout { display: flex; align-items: center; gap: 10px; font-family: var(--m); font-size: 13px; color: var(--soft); }
+  .readout svg { width: 12px; height: 12px; fill: var(--text); }
+  .readout b { color: var(--text); font-weight: 500; }
+  .readout span { color: var(--kale); font-family: var(--d); font-weight: 700; font-size: 14px; }
+  .chap { width: min(1180px, 100% - 48px); margin-inline: auto; padding: 4px 0 8px; position: relative; cursor: pointer; user-select: none; touch-action: none; }
+  .chap .segs { display: flex; gap: 3px; height: 14px; align-items: center; }
+  .chap .seg:hover { background: rgba(255,255,255,.32); }
+  .chap .seg { position: relative; height: 4px; background: rgba(255,255,255,.18); border-radius: 2px; overflow: hidden; transition: height .12s; }
+  .chap:hover .seg { height: 7px; }
+  .chap .seg i { position: absolute; left: 0; top: 0; bottom: 0; width: 0; background: var(--red); }
+  .chap .knob { position: absolute; top: 5px; width: 14px; height: 14px; margin-left: -7px; border-radius: 50%; background: var(--red); box-shadow: 0 0 0 4px rgba(229,72,77,.2); pointer-events: none; }
+  .chap .names { display: flex; gap: 3px; margin-top: 2px; }
+  .chap .names a { font-size: 12px; font-weight: 600; color: var(--mute); text-decoration: none; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .chap .names a em { font-style: normal; font-family: var(--m); font-weight: 500; margin-right: 5px; }
+  .chap .names a.on { color: var(--text); }
+  .chap .names a.on em { color: var(--kale); }
+  @media (max-width: 820px) { .readout { display: none; } .chap .names a em { display: none; } } h1, h2, .brand { font-family: "Big Shoulders Display", Arial, sans-serif; font-weight: 900; } .intro h1, .shead h2, .contact h2 { letter-spacing: 0; } .intro h1 { font-size: clamp(84px, 11vw, 168px); line-height: .88; } .intro h1 .dot { display: inline-block; width: .17em; height: .17em; border-radius: 50%; background: var(--red); color: transparent; overflow: hidden; margin-left: .07em; }
+
+  /* Contact page */
+  .bgfx { position: fixed; inset: -12% -20%; z-index: 0; display: flex; flex-direction: column; gap: 14px; transform: rotate(-4deg); pointer-events: none; }
+  .bgfx .r { display: flex; gap: 14px; padding-right: 14px; width: max-content; animation: slide 110s linear infinite; }
+  .bgfx .r:nth-child(3n+2) { animation-duration: 140s; }
+  .bgfx .r:nth-child(3n) { animation-duration: 170s; }
+  .bgfx i { flex: none; height: 64px; border-radius: 8px; background: #121212; border: 1px solid #181818; }
+  .bgfx i.k { background: #1a0f10; border-color: #2a1416; }
+  .bgshade { position: fixed; inset: 0; z-index: 0; pointer-events: none; background: radial-gradient(ellipse at 50% 35%, rgba(11,11,11,.55), rgba(11,11,11,.92) 75%); }
+  @keyframes slide { to { transform: translateX(-50%); } }
+  main, footer { position: relative; z-index: 1; }
+  body { overflow-x: clip; }
+  .top h1 { font: 900 clamp(64px, 9vw, 128px)/.95 "Big Shoulders Display", Arial, sans-serif; margin: 44px 0 10px; }
+  .top h1 i { display: inline-block; width: .17em; height: .17em; border-radius: 50%; background: var(--red); margin-left: .07em; }
+  .top p { font-size: 21px; font-weight: 600; color: var(--soft); margin: 0; max-width: 46ch; }
+  .cgrid { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 28px; margin: 40px 0 90px; align-items: start; }
+  .panel { background: rgba(21,21,21,.92); border: 1px solid var(--line); border-radius: 18px; padding: 30px; }
+  .panel h2 { margin: 0 0 18px; font: 900 34px/1 "Big Shoulders Display", Arial, sans-serif; }
+  form.cf2 { display: grid; gap: 18px; }
+  .cf2 label, .cf2 .lbl { display: grid; gap: 8px; font-weight: 700; font-size: 16px; color: var(--soft); }
+  .cf2 input, .cf2 textarea { font: 500 17px var(--d); color: var(--text); background: #0B0B0B; border: 1px solid #333; border-radius: 10px; padding: 13px 14px; resize: vertical; }
+  .cf2 input:focus, .cf2 textarea:focus { outline: 2px solid var(--red); border-color: transparent; }
+  .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .chips input { position: absolute; opacity: 0; pointer-events: none; }
+  .chips span { display: inline-block; padding: 9px 16px; border-radius: 999px; background: #1F1F1F; border: 1px solid #2A2A2A; color: var(--text); font-weight: 700; cursor: pointer; transition: background .15s, border-color .15s; }
+  .chips label { display: inline; }
+  .chips input:checked + span { background: var(--red); border-color: var(--red); color: #fff; }
+  .chips input:focus-visible + span { outline: 2px solid #fff; outline-offset: 2px; }
+  .sendrow { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; }
+  .sendrow .btn { border: 0; cursor: pointer; font: 700 18px var(--d); padding: 15px 30px; }
+  .sendrow small { color: var(--mute); font-size: 14px; }
+  .mailcard { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; padding: 18px 20px; border-radius: 14px; background: #0B0B0B; border: 1px solid var(--line); margin-bottom: 18px; }
+  .mailcard a { color: var(--red); font-weight: 800; font-size: 20px; text-decoration: none; word-break: break-all; }
+  .copy { font: 700 15px var(--d); background: #fff; color: #0B0B0B; border: 0; border-radius: 999px; padding: 9px 16px; cursor: pointer; }
+  .slist { display: grid; gap: 10px; }
+  .sbig { position: relative; display: flex; align-items: center; gap: 14px; padding: 16px 18px; border-radius: 14px; background: #1F1F1F; border: 1px solid #2A2A2A; color: var(--text); text-decoration: none; font: 700 18px var(--d); cursor: pointer; text-align: left; transition: background .15s, border-color .15s; }
+  .sbig:hover { background: var(--red); border-color: var(--red); color: #fff; }
+  .sbig svg { width: 24px; height: 24px; fill: currentColor; flex: none; }
+  .sbig svg.line { fill: none; stroke: currentColor; stroke-width: 2; }
+  .sbig svg .dot { fill: currentColor; stroke: none; }
+  .sbig small { margin-left: auto; font-size: 15px; font-weight: 600; opacity: .75; }
+  .sbig .ok { position: absolute; right: 16px; top: 50%; translate: 0 -50%; background: #fff; color: #0B0B0B; font-size: 15px; font-weight: 800; padding: 5px 12px; border-radius: 8px; opacity: 0; transition: opacity .2s; pointer-events: none; }
+  .sbig .ok.on { opacity: 1; }
+  .clients { margin-top: 24px; color: var(--mute); font-weight: 600; font-size: 15px; }
+  .clients b { color: var(--text); font-weight: 700; margin-right: 12px; white-space: nowrap; }
+  @media (max-width: 900px) { .cgrid { grid-template-columns: 1fr; } .row2 { grid-template-columns: 1fr; } }
+  footer { border-top: 1px solid var(--line); color: var(--mute); font-size: 14px; }
+  footer .wrap { display: flex; justify-content: space-between; padding: 22px 0; }
+  .soon { min-height: calc(100vh - 220px); display: flex; flex-direction: column; justify-content: center; padding: 40px 0 80px; }
+  .soon .tag { align-self: flex-start; background: var(--red); color: #fff; font-weight: 800; font-size: 15px; letter-spacing: .06em; padding: 6px 14px; border-radius: 999px; }
+  .soon h1 { font: 900 clamp(72px, 12vw, 180px)/.9 "Big Shoulders Display", Arial, sans-serif; margin: 18px 0 14px; }
+  .soon h1 i { display: inline-block; width: .17em; height: .17em; border-radius: 50%; background: var(--red); margin-left: .07em; }
+  .soon p { font-size: 21px; font-weight: 600; color: var(--soft); margin: 0 0 28px; max-width: 46ch; }
+  .bar nav a.on { position: relative; color: var(--text); }
+  .bar nav a.on:not(.hire)::after { content: ""; position: absolute; left: 0; right: 0; bottom: -7px; height: 3px; border-radius: 2px; background: var(--red); }
+  @media (prefers-reduced-motion: reduce) { .bgfx .r { animation: none; } }
+</style>
+</head>
+<body>
+<div class="bgfx" id="bgfx" aria-hidden="true"></div>
+<div class="bgshade"></div>
+<header class="bar">
+  <div class="wrap">
+    <a class="brand" href="index.html"><img src="logo.png" alt="" width="34" height="26" >KaleTheSalad</a>
+    <div class="readout" aria-live="off"><svg viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z"/></svg><b id="rTime">00:00 / 03:10</b><span id="rName">Intro</span></div>
+    <nav aria-label="Main"><a href="index.html">Home</a><a href="editing.html">Editing</a><a href="thumbnails.html">Thumbnails</a><a class="on" href="photography.html" aria-current="page">Photography</a><a class="hire" href="contact.html">Hire me</a></nav>
+  </div>
+  <div class="chap" id="chap" aria-label="Page chapters"><div class="segs"></div><div class="knob"></div><div class="names"></div></div>
+</header>
+
+<main class="wrap">
+  <section class="soon" id="soon" data-mark>
+    <span class="tag">Coming soon</span>
+    <h1>Photography<i></i></h1>
+    <p>A gallery of my photography is on the way. Check back soon.</p>
+    <div class="btns"><a class="btn" href="editing.html">See my editing</a><a class="btn alt" href="contact.html">Hire me</a></div>
+  </section>
+</main>
+<footer><div class="wrap"><span>© Cale Cullen</span><span>KaleTheSalad</span></div></footer>
+
+<script>
+{
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let bg = "";
+  for (let r = 0; r < 14; r++) {
+    let row = "";
+    for (let k = 0; k < 14; k++) { const w = 90 + ((r * 37 + k * 71) % 300); row += '<i' + ((r * 3 + k * 5) % 11 === 0 ? ' class="k"' : '') + ' style="width:' + w + 'px"></i>'; }
+    bg += '<div class="r">' + row + row + '</div>';
+  }
+  document.getElementById("bgfx").innerHTML = bg;
+
+
+    /* Chapter bar: the page works like a video with chapters.
+     Bar positions live in "bar space" (segment widths), so every chapter, even the last, can be clicked and dragged across fully.
+     The page itself only moves when the dot enters a different chapter. */
+  const TOTAL = 60;
+  const CHAPS = [["soon", "Coming soon"]];
+  const chapEl = document.getElementById("chap"), segsEl = chapEl.querySelector(".segs"), namesEl = chapEl.querySelector(".names"), knob = chapEl.querySelector(".knob");
+  const rTime = document.getElementById("rTime"), rName = document.getElementById("rName");
+  const two = n => String(n).padStart(2, "0");
+  const clock = s => two(Math.floor(s / 60)) + ":" + two(Math.floor(s % 60));
+  const maxY = () => Math.max(1, document.documentElement.scrollHeight - innerHeight);
+  let sb = [], bb = [], pinned = null, dragging = false, target = -1;
+  function measure() {
+    const m = maxY();
+    const starts = CHAPS.map(c => Math.max(0, Math.min(m, document.getElementById(c[0]).offsetTop - 80)));
+    starts[0] = 0;
+    sb = starts.map((s, i) => [s / m, i + 1 < starts.length ? starts[i + 1] / m : 1]);
+    const w = sb.map(b => Math.max(.1, b[1] - b[0])), tot = w.reduce((a, b) => a + b, 0);
+    let acc = 0;
+    bb = w.map(x => { const r = [acc / tot, (acc + x) / tot]; acc += x; return r; });
+    segsEl.innerHTML = w.map(x => '<div class="seg" style="flex:' + x + '"><i></i></div>').join("");
+    namesEl.innerHTML = w.map((x, i) => '<a style="flex:' + x + '" href="#' + CHAPS[i][0] + '"><em>' + clock(bb[i][0] * TOTAL) + '</em>' + CHAPS[i][1] + '</a>').join("");
+    update();
+  }
+  const scrollP = () => Math.min(1, Math.max(0, scrollY / maxY()));
+  const pageChapter = () => { const p = scrollP(); let c = 0; sb.forEach((b, i) => { if (p >= b[0] - 0.0005) c = i; }); return c; };
+  function scrollToBar() {
+    const p = scrollP(), i = pageChapter(), b = sb[i];
+    const f = b[1] - b[0] > 0.0005 ? Math.min(1, Math.max(0, (p - b[0]) / (b[1] - b[0]))) : (p >= 0.999 ? 1 : 0);
+    return bb[i][0] + f * (bb[i][1] - bb[i][0]);
+  }
+  function update() {
+    const x = pinned !== null ? pinned : scrollToBar();
+    const fills = segsEl.querySelectorAll("i"), names = namesEl.querySelectorAll("a"), segs = segsEl.querySelectorAll(".seg");
+    let cur = 0;
+    bb.forEach((b, i) => { if (x >= b[0] - 0.0005) cur = i; const f = Math.min(1, Math.max(0, (x - b[0]) / (b[1] - b[0]))); if (fills[i]) fills[i].style.width = (f * 100) + "%"; });
+    names.forEach((a, i) => a.classList.toggle("on", i === cur));
+    if (segs[cur]) {
+      const s = segs[cur].getBoundingClientRect(), base = segsEl.getBoundingClientRect();
+      knob.style.left = (s.left - base.left + s.width * Math.min(1, Math.max(0, (x - bb[cur][0]) / (bb[cur][1] - bb[cur][0])))) + "px";
+    }
+    rTime.textContent = clock(x * TOTAL) + " / " + clock(TOTAL);
+    rName.textContent = CHAPS[cur][1];
+  }
+  function seekTo(clientX) {
+    const segs = [...segsEl.querySelectorAll(".seg")];
+    let i = segs.findIndex(sg => clientX <= sg.getBoundingClientRect().right + 1.5);
+    if (i < 0) i = segs.length - 1;
+    const r = segs[i].getBoundingClientRect();
+    pinned = bb[i][0] + Math.min(1, Math.max(0, (clientX - r.left) / r.width)) * (bb[i][1] - bb[i][0]);
+    if (i !== target) {
+      target = i;
+      goTo(i);
+    }
+    update();
+  }
+  let anim = 0; const goTo = i => { cancelAnimationFrame(anim); const el = document.getElementById(CHAPS[i][0]), from = scrollY, to = Math.min(maxY(), Math.max(0, i ? el.getBoundingClientRect().top + scrollY - 80 : 0)), t0 = performance.now(), dur = reduce ? 0 : 550; const step = now => { const k = dur ? Math.min(1, (now - t0) / dur) : 1; scrollTo({ top: from + (to - from) * (1 - Math.pow(1 - k, 3)), behavior: "instant" }); anim = k < 1 ? requestAnimationFrame(step) : 0; }; anim = requestAnimationFrame(step); }; chapEl.addEventListener("pointerdown", e => { if (e.target.closest("a")) return; dragging = true; if (!anim) target = pageChapter(); chapEl.setPointerCapture(e.pointerId); seekTo(e.clientX); });
+  chapEl.addEventListener("pointermove", e => { if (dragging) seekTo(e.clientX); });
+  ["pointerup", "pointercancel"].forEach(ev => chapEl.addEventListener(ev, () => { dragging = false; }));
+  ["wheel", "touchstart", "keydown"].forEach(ev => addEventListener(ev, () => { if (!dragging) { cancelAnimationFrame(anim); anim = 0; } if (pinned !== null && !dragging) { pinned = null; update(); } }, { passive: true }));
+  addEventListener("scroll", update, { passive: true });
+  addEventListener("resize", measure);
+  addEventListener("load", measure);
+  setTimeout(measure, 300);
+  measure();
+}
+</script>
+</body>
+</html>
