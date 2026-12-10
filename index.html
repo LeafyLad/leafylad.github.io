@@ -271,10 +271,11 @@
     .soc svg .dot { fill: currentColor; stroke: none; }
     .soc .tip { position: absolute; left: 50%; bottom: calc(100% + 8px); translate: -50% 0; white-space: nowrap; background: var(--red); color: #fff; font-size: 13px; padding: 5px 10px; border-radius: 6px; opacity: 0; pointer-events: none; transition: opacity .2s; }
     .soc .tip.on { opacity: 1; }
-    .cside { display: grid; gap: 14px; justify-items: end; }
-    .cside .socials { margin-top: 0; justify-content: flex-end; }
+    .cside { display: grid; gap: 10px; justify-self: end; }
+    .cside .socials { margin-top: 0; flex-direction: column; flex-wrap: nowrap; }
+    .cside .soc { justify-content: center; }
     .cside .btn { font: 700 18px var(--d); border: 0; cursor: pointer; padding: 16px 30px; }
-    @media (max-width: 820px) { .contact { grid-template-columns: 1fr; } .cside { justify-items: start; } .cside .socials { justify-content: flex-start; } }
+    @media (max-width: 820px) { .contact { grid-template-columns: 1fr; } .cside { justify-self: start; } }
     .mp { position: fixed; inset: 0; z-index: 200; background: rgba(5,5,5,.8); display: grid; place-items: center; padding: 20px; }
     .mp[hidden] { display: none; }
     .mpbox { position: relative; width: min(520px, 100%); background: #151515; border: 1px solid #2A2A2A; border-radius: 18px; padding: 30px; display: grid; gap: 16px; }
