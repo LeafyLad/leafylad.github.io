@@ -67,7 +67,7 @@
   .top h1 { font: 900 clamp(64px, 9vw, 128px)/.95 "Big Shoulders Display", Arial, sans-serif; margin: 44px 0 10px; }
   .top h1 i { display: inline-block; width: .17em; height: .17em; border-radius: 50%; background: var(--red); margin-left: .07em; }
   .top p { font-size: 21px; font-weight: 600; color: var(--soft); margin: 0; max-width: 46ch; }
-  .cgrid { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 28px; margin: 40px 0 90px; align-items: start; }
+  .cgrid-unused { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 28px; margin: 40px 0 90px; align-items: start; }
   .panel { background: rgba(21,21,21,.92); border: 1px solid var(--line); border-radius: 18px; padding: 30px; }
   .panel h2 { margin: 0 0 18px; font: 900 34px/1 "Big Shoulders Display", Arial, sans-serif; }
   form.cf2 { display: grid; gap: 18px; }
@@ -101,13 +101,56 @@
   @media (max-width: 900px) { .cgrid { grid-template-columns: 1fr; } .row2 { grid-template-columns: 1fr; } }
   footer { border-top: 1px solid var(--line); color: var(--mute); font-size: 14px; }
   footer .wrap { display: flex; justify-content: space-between; padding: 22px 0; }
-  .soon { min-height: calc(100vh - 220px); display: flex; flex-direction: column; justify-content: center; padding: 40px 0 80px; }
-  .soon .tag { align-self: flex-start; background: var(--red); color: #fff; font-weight: 800; font-size: 15px; letter-spacing: .06em; padding: 6px 14px; border-radius: 999px; }
-  .soon h1 { font: 900 clamp(72px, 12vw, 180px)/.9 "Big Shoulders Display", Arial, sans-serif; margin: 18px 0 14px; }
-  .soon h1 i { display: inline-block; width: .17em; height: .17em; border-radius: 50%; background: var(--red); margin-left: .07em; }
-  .soon p { font-size: 21px; font-weight: 600; color: var(--soft); margin: 0 0 28px; max-width: 46ch; }
-  .bar nav a.on { position: relative; color: var(--text); }
-  .bar nav a.on:not(.hire)::after { content: ""; position: absolute; left: 0; right: 0; bottom: -7px; height: 3px; border-radius: 2px; background: var(--red); }
+  .sec { padding: 30px 0 20px; }
+  .btn.alt { background: #fff; color: #0B0B0B; }
+  .ins { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 20px; align-items: start; }
+  .cv, .props { background: rgba(21,21,21,.95); border: 1px solid var(--line); border-radius: 16px; }
+  .cv { overflow: hidden; }
+  .cvtop { display: flex; justify-content: space-between; gap: 12px; padding: 12px 16px; border-bottom: 1px solid var(--line); font-weight: 700; color: var(--soft); }
+  .cvtop .z { color: var(--mute); font-weight: 600; white-space: nowrap; }
+  .canvas { display: block; width: 100%; border: 0; padding: 28px; background: #101010 radial-gradient(#262626 1px, transparent 1px) 0 0 / 20px 20px; cursor: zoom-in; }
+  .canvas img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 6px; box-shadow: 0 20px 50px rgba(0,0,0,.7); outline: 1px solid #333; }
+  .props { padding: 18px 20px; }
+  .props h3 { font: 900 22px "Big Shoulders Display", Arial, sans-serif; margin: 0 0 10px; color: var(--red); }
+  .props h3:not(:first-child) { margin-top: 20px; }
+  .props dl { display: grid; grid-template-columns: 70px 1fr; gap: 6px 10px; margin: 0; font-size: 15px; }
+  .props dt { color: var(--mute); font-weight: 700; }
+  .props dd { margin: 0; font-weight: 600; }
+  .pal { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; min-height: 70px; }
+  .pal div { display: grid; gap: 4px; }
+  .pal i { display: block; aspect-ratio: 1; border-radius: 8px; border: 1px solid #333; }
+  .pal span { font: 500 11px var(--m); color: var(--soft); text-align: center; }
+  .acts { display: grid; gap: 8px; margin-top: 20px; }
+  .acts .btn { justify-content: center; border: 0; cursor: pointer; font: 700 16px var(--d); }
+  .strip { display: grid; grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)); gap: 10px; margin-top: 16px; }
+  .strip button { padding: 0; border: 3px solid transparent; border-radius: 10px; overflow: hidden; cursor: pointer; background: none; opacity: .55; transition: opacity .15s; }
+  .strip button:hover { opacity: .85; }
+  .strip button.on { border-color: var(--red); opacity: 1; }
+  .strip img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
+  .shead2 { display: flex; align-items: baseline; gap: 16px; margin: 40px 0 18px; }
+  .shead2 h2 { margin: 0; font: 900 clamp(34px, 4vw, 48px)/1 "Big Shoulders Display", Arial, sans-serif; display: flex; align-items: center; gap: 14px; }
+  .shead2 h2::before, .shead2 h2::after { content: ""; width: 10px; height: 30px; border: 3px solid var(--red); }
+  .shead2 h2::before { border-right: 0; } .shead2 h2::after { border-left: 0; }
+  .cnt { font: 500 13px var(--m); color: var(--mute); }
+  .wall2 { display: grid; grid-template-columns: repeat(6, 1fr); grid-auto-flow: dense; gap: 8px; padding-bottom: 80px; }
+  .wall2 button { display: block; padding: 0; border: 0; background: #151515; overflow: hidden; border-radius: 8px; aspect-ratio: 16 / 9; cursor: zoom-in; transition: transform .2s, box-shadow .2s; }
+  .wall2 button img { width: 100%; height: 100%; object-fit: cover; filter: brightness(.8); transition: filter .2s; }
+  .wall2 button:hover { transform: scale(1.08); z-index: 2; position: relative; box-shadow: 0 12px 40px #000, 0 0 0 2px var(--red); }
+  .wall2 button:hover img { filter: none; }
+  .wall2 .big { grid-column: span 2; grid-row: span 2; }
+  .wall2 .wide { grid-column: span 2; grid-row: span 2; }
+  .lb { position: fixed; inset: 0; z-index: 200; background: rgba(5,5,5,.95); display: grid; place-items: center; padding: 30px 90px; }
+  .lb[hidden] { display: none; }
+  .lb figure { margin: 0; display: grid; gap: 12px; justify-items: center; }
+  .lb img { max-width: min(1400px, 100%); max-height: 80vh; border-radius: 10px; box-shadow: 0 30px 80px rgba(0,0,0,.8); }
+  .lb figcaption { font-size: 20px; font-weight: 700; text-align: center; }
+  .lb figcaption small { display: block; color: var(--mute); font-size: 15px; font-weight: 600; }
+  .lb button { position: absolute; border: 0; cursor: pointer; border-radius: 50%; width: 54px; height: 54px; display: grid; place-items: center; background: var(--red); color: #fff; }
+  .lb button svg { width: 20px; fill: #fff; }
+  .lbx { top: 20px; right: 20px; background: #222 !important; font: 900 20px var(--d); }
+  .lbp { left: 20px; top: 50%; } .lbp svg { transform: scaleX(-1); }
+  .lbn { right: 20px; top: 50%; }
+  @media (max-width: 900px) { .ins { grid-template-columns: 1fr; } .wall2 { grid-template-columns: repeat(3, 1fr); } .lb { padding: 20px; } .lbp, .lbn { top: auto; bottom: 20px; } }
   @media (prefers-reduced-motion: reduce) { .bgfx .r { animation: none; } }
 </style>
 </head>
@@ -124,13 +167,31 @@
 </header>
 
 <main class="wrap">
-  <section class="soon" id="soon" data-mark>
-    <span class="tag">Coming soon</span>
-    <h1>Thumbnails<i></i></h1>
-    <p>I'm putting together a full gallery of the 150+ thumbnails I've designed. Check back soon.</p>
-    <div class="btns"><a class="btn" href="editing.html">See my editing</a><a class="btn alt" href="contact.html">Hire me</a></div>
+  <div class="top"><h1>Thumbnails<i></i></h1><p>Some of my favorite thumbnails, then every one I've designed below.</p></div>
+
+  <section class="sec" id="best" data-mark>
+    <div class="ins">
+      <div class="cv">
+        <div class="cvtop"><span id="iname"></span><span class="z">100% · 1280 × 720</span></div>
+        <button class="canvas" id="icanvas" type="button" aria-label="View full size"><img id="iimg" alt=""></button>
+      </div>
+      <aside class="props">
+        <h3>Properties</h3>
+        <dl><dt>Video</dt><dd id="ititle"></dd><dt>Channel</dt><dd id="ich"></dd><dt>Posted</dt><dd id="idate"></dd><dt>Size</dt><dd>1280 × 720</dd></dl>
+        <h3>Color palette</h3>
+        <div class="pal" id="ipal"></div>
+        <div class="acts"><a class="btn" id="iwatch" target="_blank" rel="noopener">Watch the video</a><button class="btn alt" type="button" id="ifull">View full size</button></div>
+      </aside>
+    </div>
+    <div class="strip" id="istrip"></div>
+  </section>
+
+  <section class="sec" id="wall" data-mark>
+    <div class="shead2"><h2>Every thumbnail</h2><span class="cnt" id="wcount"></span></div>
+    <div class="wall2" id="wallgrid"></div>
   </section>
 </main>
+<div class="lb" id="lb" hidden><button class="lbx" type="button" aria-label="Close">X</button><button class="lbp" type="button" aria-label="Previous"><svg viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z"/></svg></button><figure><img alt=""><figcaption></figcaption></figure><button class="lbn" type="button" aria-label="Next"><svg viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z"/></svg></button></div>
 <footer><div class="wrap"><span>© Cale Cullen</span><span>KaleTheSalad</span></div></footer>
 
 <script>
@@ -144,12 +205,216 @@
   }
   document.getElementById("bgfx").innerHTML = bg;
 
+  /* Every thumbnail: video id, title, channel (index into CH), year-month. Newest first. */
+  const CH = ["YourOverwatch", "Saints Gaming"];
+  const T = [
+    ["34cxBCFgdO8","Saints Duo Queue GAMESHOW | League Of Legends Vs. Valorant",1,"2026-10"],
+    ["jDoTBPkLGxE","A Wheel Decides What Pokemon We Catch",1,"2026-02"],
+    ["6q1bzi3dP8A","Saints Play Family Feud! | VALORANT vs. Call of Duty",1,"2026-01"],
+    ["jMjF32tjtbc","Saints Rocket League Plays PEAK",1,"2025-10"],
+    ["HGeDYxFj2ok","Saints Draw Pokémon Based On Description • Pokémon Pictionary",1,"2025-08"],
+    ["AGxC-j-vDbo","Jeff Kaplan Wanted Single Tank - 6v6 Debate Receipts",0,"2024-07"],
+    ["QzDE0F5dEP4","NEW Cassidy Rework! - HUGE Nerfs to Roadhog Sojourn & Kiriko",0,"2024-06"],
+    ["kKBxXkJcWRo","Ana Now Can JUMP! - Developer Update",0,"2024-06"],
+    ["VE4rv4Kh-Ec","ALL NEW Season 11 Content! - Mythic Reinhardt Hammer, Map Reworks, Battlepass and Pink Mercy!",0,"2024-06"],
+    ["ycqEzJUlplc","These Games Could Kill Overwatch 2",0,"2024-06"],
+    ["QOJ-pUZW4DA","TANK Debate on Group Up! w/ Flats Bogur SVB Danteh",0,"2024-05"],
+    ["wTyR1ZvBM08","6v6 is Overwatch Flat Earth",0,"2024-05"],
+    ["JjZNvFBr3M0","REINHARDT IS BACK! - Armor Rework Patch Hero Tierlist",0,"2024-05"],
+    ["lnD4aXTZ8VY","The Overwatch Porsche Experience was INSANE!",0,"2024-05"],
+    ["Fu-ff5rA4Tk","MASSIVE Tank Changes! - Junkrat BUFF!",0,"2024-05"],
+    ["e-XQcdIkU6w","The New Tank Meta Changes EVERYTHING!",0,"2024-05"],
+    ["_OtCk-S6Ld8","The New Era of TANKS! - HUGE Role Rework!",0,"2024-05"],
+    ["UfxVStqLmFI","MASSIVE Tank Buffs! - Headshot Resist & Armor Rework",0,"2024-05"],
+    ["XEXmN-ZcQ3M","The State of Tanks is UNACCEPTABLE - Orisa Hotfix Nerfs!",0,"2024-04"],
+    ["he0Zen-WJIg","Hero Bans Are Coming to Overwatch",0,"2024-04"],
+    ["XyHvuURI4DQ","The New Era of Crowd Control - Season 10 Venture Meta Hero Tier List",0,"2024-04"],
+    ["gOI3lOPwF0s","April Fools Changes Overwatch Should Keep",0,"2024-04"],
+    ["PSjo3jdIXUc","The Worst Ana Flank Of All Time - Terrible Teammates in Overwatch 2",0,"2024-04"],
+    ["23pmELx2yQQ","Overwatch 2: How Good is Venture? - Full Hero Review",0,"2024-03"],
+    ["J8WXmyEy_-A","All Overwatch Heroes FREE! - Pick Your Mythic SKIN!",0,"2024-03"],
+    ["Uu1oT4P5T1c","HUGE Reinhardt & Mauga BUFFS! - Midseason Patch Season 9 Update",0,"2024-03"],
+    ["lWUOsPFiOQY","The Truth Behind the Porsche Dva Skin",0,"2024-03"],
+    ["SRrIvy0pWi8","Moira is a Menace to Society",0,"2024-03"],
+    ["xhALJFeime0","The Great Overwatch 2 Comeback",0,"2024-02"],
+    ["pPFyCy2eW9Y","Zenyatta & Widow NERFS! - Season 9 Hero Tier List",0,"2024-02"],
+    ["dM_lf3kT-kE","Everything BUSTED in Season 9 - Meta Discussion",0,"2024-02"],
+    ["lk0PXL4ws-4","Overwatch 2 is Changed Forever - Best Patch EVER!",0,"2024-02"],
+    ["-qQN2b3KlI8","The Biggest Overwatch 2 Patch of All Time",0,"2024-02"],
+    ["_D8ek3JEalw","Microsoft Fired Everyone at Blizzard",0,"2024-02"],
+    ["Pnpmkw-qrFQ","Competitive Overwatch is SAVED! - Season 9 Reworks!",0,"2024-01"],
+    ["sBlo-SSGGHk","Blizzard Entertainment has Changed Forever",0,"2024-01"],
+    ["JJzJC6QnUtc","Role Passives Are Changed Forever! - The Community EXPLODES!",0,"2024-01"],
+    ["Byc4RB3tUz4","Blizzard put Mauga in the Dumpster! - Midseason Patch",0,"2024-01"],
+    ["A9f7XEijO9w","I Still Have 100% Win Rate vs. Mauga...",0,"2024-01"],
+    ["Xvb0sgaUBEc","Overwatch 2: HUGE Mauga NERFS! - Why the Rework Failed!",0,"2024-01"],
+    ["BzlGInAE-Y4","The COMPLETE Mauga 2.0 Guide! - NEW Strategies & Counters!",0,"2023-12"],
+    ["LwnVOpU9N74","Overwatch 2: The COMPLETE Season 8 Tier List & Guide - TANKS ARE BACK!",0,"2023-12"],
+    ["9IAQGfVzpuA","Reaper & Wrecking Ball REWORKS! - HUGE Mauga NERFS!",0,"2023-12"],
+    ["GxjG-HdXA_0","Heros Bans, Wrecking Ball Rework & NEW Damage Passive - Developer Interview",0,"2023-12"],
+    ["bid8SBOJmvA","Kiriko & Mercy BUFFED! - FULL Season 8 Patch Review",0,"2023-12"],
+    ["6w6mmdpl3m4","MASSIVE Season 8 Changes! - Is Overwatch Finally Balanced?",0,"2023-11"],
+    ["qk3tHDNo_jE","The Absolute State of Genji in 2024",0,"2023-11"],
+    ["tA9FrvJaZO8","Most Underrated Tank - Roadhog 3.0 Rework Review (Overwatch 2)",0,"2023-11"],
+    ["hE1gOMV7wck","Blizzard is Fixing Everything Wrong with Overwatch 2",0,"2023-11"],
+    ["6COV-zDZHEQ","How Good is Mauga? - NEW TANK META!",0,"2023-11"],
+    ["ZU4LJR0AaSo","NEW Damage & Support Heroes! - MASSIVE Ranked 3.0 Overhaul!",0,"2023-11"],
+    ["oKldB7kqL64","Play the New Tank Hero MAUGA for Free! - INSANE ABILITIES!",0,"2023-11"],
+    ["vxmC3C7NpsQ","What the Microsoft Acquisition means for Blizzard & Overwatch",0,"2023-11"],
+    ["bAQYzli0N9E","Wrecking Ball Got a Secret Buff!",0,"2023-11"],
+    ["PJqyUnBTHsU","The Turret Meta is DEAD! - Season 7 Midseason Patch Review!",0,"2023-10"],
+    ["dIv5HIPDLAw","Overwatch 2: BEST & WORST Heroes Season 7 - The Counter-Pick META!",0,"2023-10"],
+    ["_hGrvdnMd9I","Overwatch 2: Even MORE Support NERFS! - Developer Update",0,"2023-10"],
+    ["2QR-h9nrLK4","Overwatch 2: NEW Sombra is INSANE! - Rework Review",0,"2023-10"],
+    ["m5tfZxOdASU","Overwatch 2: Illari & Zarya NERFED! - HUGE Season 7 Balance Patch",0,"2023-10"],
+    ["5FU065ugE8c","NEW Sombra Rework Gameplay! - ALL Season 7 Content!",0,"2023-10"],
+    ["V4_sXyVUA5o","The Worst Overwatch Meta of All Time",0,"2023-09"],
+    ["zPfVTy1YiPk","Overwatch Boomers Really Want 6v6 Back...",0,"2023-09"],
+    ["_Ajgrf6uZnA","Why Overwatch 2 Cannot Escape Power Creep",0,"2023-09"],
+    ["kHrEJYODD7E","Overwatch Ranked Finally FIXED! - Developer Update",0,"2023-09"],
+    ["6P2vMCVoyQE","ALL 10 Support Heroes NERFED! & HUGE Zarya BUFFS!",0,"2023-09"],
+    ["zCOSGqsZ_NE","Response to Eskay \"why overwatch ranked feels so miserable\"",0,"2023-09"],
+    ["Gp32PhvFyac","BEST HERO FOR EACH ROLE - Overwatch 2 Season 6",0,"2023-08"],
+    ["wWPkkNJHUpY","NEW Hero Illari Already NERFED!",0,"2023-08"],
+    ["jy8AWwycjm4","Reviewing Overwatch 2 Steam User \"Reviews\"",0,"2023-08"],
+    ["0meDOt3WCDc","Overwatch 2 Season 6 Review - The Good, The Bad & The Ugly",0,"2023-08"],
+    ["ndwaI4buWTI","DOMINATE w/ ILLARI Like ML7 - Advanced Guide",0,"2023-08"],
+    ["GpBOeETvGvU","Every Season 6 Hero Update Without the Nonsense",0,"2023-08"],
+    ["cPcogsnxQKY","ALL Illari Hero Abilities in Just 3 Minutes",0,"2023-08"],
+    ["fjc0mxdfeHY","Why I Still Love Overwatch After 7 Long Years",0,"2023-08"],
+    ["Zn2B6-zm2vw","Overwatch League's Failure Got OW2 PvE Cancelled",0,"2023-07"],
+    ["SRFcJU3Q8iY","Overwatch 2: The NEW Builder META! - Midseason BUFFS Tier List",0,"2023-07"],
+    ["q3w6fhoveKE","Overwatch 2: HUGE Builder Hero NERFS! - Midseason Balance Patch",0,"2023-07"],
+    ["MgwjpaatCFY","Overwatch 2 Story Mode Reviews & Content Roadmap to 2024",0,"2023-07"],
+    ["MxMxHawlz2s","Overwatch 2: NEW HERO, New Gamemode & Balance - Developer Update",0,"2023-06"],
+    ["XTqjeSXjV1o","Overwatch 2: Cassidy & Hanzo DOMINATE Everything! - NEW Season 5 Meta Tierlist",0,"2023-06"],
+    ["AjbMM_l161k","Overwatch 2: HUGE Season 6 Update - NEW Story Mode, Progression & Flashpoint Mode",0,"2023-06"],
+    ["lu7-fyjYMok","This Plat Sojourn is Basically AFK - Overwatch 2 Guide",0,"2023-06"],
+    ["LDWi9X50_fk","Overwatch 2 Devs Are Making HUGE Changes to Overwatch 2",0,"2023-06"],
+    ["zo66ZAH1FC8","Game Informer Calls Overwatch 2 Story Missions \"Enormous\"",0,"2023-06"],
+    ["VnOb8UlU64Q","Overwatch 2 HUGE Season 5 Content! - New Modes & Balance Update",0,"2023-06"],
+    ["SaYJE8Tnsng","Overwatch 2: HUGE Sniper Nerfs! - ALL Season 5 Changes!",0,"2023-06"],
+    ["2z0mv66D4Pw","Overwatch 2 NEW Support HERO! - Xbox Game Pass Exclusivity",0,"2023-06"],
+    ["lXLRajnJbac","OVERWATCH 2 New Support Hero & STORY MODE REVEAL!",0,"2023-06"],
+    ["hDkhG1RY7fM","Overwatch 2: HUGE Crowd Control BUFFS! - Lifeweaver BUFFS!",0,"2023-06"],
+    ["bR4hCWMe_aI","Is Overwatch 2 a Failure?",0,"2023-05"],
+    ["t22MqzqXUQ0","This 1 Advanced Ana Tip is a GAME-CHANGER!",0,"2023-05"],
+    ["78xGm6Qo7EY","This Could Save Overwatch 2...",0,"2023-05"],
+    ["AWOsm3NwO0U","Blizzard Dev Leak Explains Why Jeff Kaplan Quit",0,"2023-05"],
+    ["mNOGQvH7e04","MORE Lies from Blizzard - \"Apology\" for OW2 PvE Cancellation",0,"2023-05"],
+    ["zDSR3EO2J2Y","Overwatch 2: Blizzard LIED to us All About PvE! - ATVI Greed Strikes Again!",0,"2023-05"],
+    ["pAaPY2vbcM4","Overwatch 2: NEW Heroes, Maps & Modes! - FULL Season 5 & 6 Content Roadmap!",0,"2023-05"],
+    ["qjzdQPxw0tA","The Overwatch 2 PvE is Canceled (not clickbait)",0,"2023-05"],
+    ["OpSa3bb1R40","An Overwatch Player's Impression of Diablo 4 - GOTY Contender",0,"2023-05"],
+    ["bCDEsbcCObg","I am worried about Overwatch 2's PvE...",0,"2023-05"],
+    ["gf8UE8Vauuc","HUGE Junkerqueen BUFFS! - Ana NERF! - New PvE Game Mode!",0,"2023-05"],
+    ["QKwFl4V7Anc","MORE Lifeweaver BUFFS! - NEW Passive & Utility! (Overwatch 2)",0,"2023-05"],
+    ["1jQEUVFNd7c","The Most Talented Gold Junkrat in the WORLD!",0,"2023-05"],
+    ["3PcDa-V2Bzw","Overwatch 2: You're Playing Zenyatta WRONG! - Git Gud Guide",0,"2023-04"],
+    ["Wx9ItA_q1p0","Overwatch 2: Why You SUCK at Lifeweaver! - Git Gud Guide",0,"2023-04"],
+    ["KKtjmLzBt_8","Overwatch 2: Devs Talk NEW Hero Reworks & Hero Changes!",0,"2023-04"],
+    ["_8pbsAJlwss","Overwatch 2: HUGE Lifeweaver BUFFS! - Matchmaking Update",0,"2023-04"],
+    ["WmxwniQ1HhI","Overwatch 2: Devs Reveal Lifeweaver REWORK! - BUFFS Coming!",0,"2023-04"],
+    ["r6jGY39TSF8","Blizzard Banning 100,000 HACKERS in Overwatch 2",0,"2023-04"],
+    ["IAXnmoqW8aQ","Overwatch 2: Supports are Overpowered! - NEW Season 4 Hero Tier List",0,"2023-04"],
+    ["ilHhJJlXt8E","Overwatch 2 Season 4 NEW META Guide! - Combos & Counters!",0,"2023-04"],
+    ["vb2L0m2Q_gI","Overwatch 2: Lifeweaver REWORK Coming! - MORE Ranked Problems!",0,"2023-04"],
+    ["NJUREe6EvWY","Overwatch 2: How to be a PRO Lifeweaver! - Advanced Guide",0,"2023-04"],
+    ["JUcaNIdYz64","Why I LOVE ❤️ Lifeweaver  - Overwatch 2 NEW Hero Review",0,"2023-04"],
+    ["A_EGp9lC51A","Overwatch 2: FULL Season 4 Content Roadmap - Cassidy REWORK!",0,"2023-04"],
+    ["rJ1TxzVFcug","Overwatch 2: NEW Brigitte Ultimate! - Cassidy, Reinhardt & Sigma NERFED!",0,"2023-04"],
+    ["XkOkimPwZcs","New Support Hero LIFEWEAVER! - All Abilities! (Overwatch 2)",0,"2023-04"],
+    ["Nvtu8eHmzwA","The State of Overwatch 2 Developer Update",0,"2023-03"],
+    ["bpjiwDuHzOo","Overwatch 2: NEW Rush Meta! - Best & Worst Heroes Tier List",0,"2023-03"],
+    ["kIs4m8D0OGc","Overwatch 2 Ranked Mode Update Dev Interview",0,"2023-03"],
+    ["tshaFGy-Y1Q","Overwatch 2 Devs Tease NEW Hero 37! - PvE Release News",0,"2023-03"],
+    ["5UZdMagrN50","Overwatch 2 NEW Hero Reworks & Developer Update",0,"2023-03"],
+    ["RykZQpqAzWg","Reinhardt is Finally Overpowered in Overwatch 2",0,"2023-03"],
+    ["XaX2_G-kFs8","Overwatch 2: HUGE Season 4 Update! - Developer Interview",0,"2023-03"],
+    ["-JKnwL4CqnY","Overwatch 2: Roadhog BUFF! - HUGE Sojourn NERF!",0,"2023-03"],
+    ["R2gXWx5IvkM","Overwatch 2 is Still Broken",0,"2023-03"],
+    ["9ohZIUyPedQ","Overwatch 2: Why You're Bad at Reinhardt! - Rank Up Guide",0,"2023-02"],
+    ["dHGwgRAHh5w","The State of Overwatch 2 - Developer Update",0,"2023-02"],
+    ["d_hg4AlDSQk","Overwatch 2: Cole Cassidy REWORK! - Junkrat NERF!",0,"2023-02"],
+    ["wXkfcwJggx8","Blizzard Finally Fixed the Support Role in Overwatch 2",0,"2023-02"],
+    ["ZBLRDHC-cTs","Overwatch 2: Moira Counters the META! - Advanced Guide",0,"2023-02"],
+    ["wDnbN26IfEg","Overwatch 2 Ranked Mode is BROKEN!",0,"2023-02"],
+    ["7EgdO2qHPfk","NEW Season 3 META! - Overwatch 2 Hero Tier List",0,"2023-02"],
+    ["PBkRUHjsraA","Overwatch 2: Mercy Players Are ANGRY! - Hero Pick Ban System",0,"2023-02"],
+    ["7B2FBJ5DI7k","Overwatch 2 HUGE Season 3 Patch! - Reinhardt BUFFS & Junkrat NERFS!",0,"2023-02"],
+    ["_f4yttlfSMI","Overwatch 2 Devs Explain NEW Rewards & Upgraded Anti-Cheat",0,"2023-02"],
+    ["-7Cz9_pk2zM","Overwatch 2 FREE Skins & Currency - Battlepass Update",0,"2023-01"],
+    ["kMWzyrqLSHM","MASSIVE Ranked Update! - Overwatch 2 Season 3 Matchmaking Changes",0,"2023-01"],
+    ["beCWzGhXSL8","Overwatch 2 Developer Update - Rewards, Balance & Ranked Improvements",0,"2023-01"],
+    ["LHDIWm54vPU","Overwatch 2: NEW Hotfix Patch META! - Winners & Losers",0,"2023-01"],
+    ["d4OAjmRU4QA","Overwatch 2 Devs Talk MORE Nerfs! - Wrecking Ball BUFF!",0,"2023-01"],
+    ["QKRW9Qu-1-s","Overwatch 2: HUGE Roadhog Nerfs! - Meta Changing Hotfix Patch",0,"2023-01"],
+    ["gB0c1ByACPU","HUGE Changes Coming to Overwatch 2 in Season 3",0,"2023-01"],
+    ["FbBQ8UQHB_o","Overwatch 2: PvE Release Info & TWO NEW Support Heroes!",0,"2023-01"],
+    ["jrxhJhUvhoA","Overwatch 2: Cosmetic Rewards UPDATE! - Lunar New Year Event",0,"2023-01"],
+    ["JsNlf-vWT44","The State of Support in Overwatch 2",0,"2023-01"],
+    ["pG1xBmbSvls","Overpriced 2: Players Are ANGRY at New Game Mode Monetization",0,"2023-01"],
+    ["sddcxbwFZLE","Overwatch 2: HUGE Junkerqueen and Support BUFFS! - NEW FFA Gamemode",0,"2023-01"]
+  ];
+  /* Best thumbnails for the inspector (video ids). Stand-ins until Cale picks his own. */
+  const BEST = ["jDoTBPkLGxE", "34cxBCFgdO8", "wTyR1ZvBM08", "AWOsm3NwO0U", "6q1bzi3dP8A", "pG1xBmbSvls", "jMjF32tjtbc", "HGeDYxFj2ok"];
+  const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+  const find = id => T.find(t => t[0] === id) || [id, "", 0, "2026-01"];
+  const B = BEST.map(find);
+  const TH = (id, q) => "https://i.ytimg.com/vi/" + id + "/" + (q || "maxresdefault") + ".jpg";
+  const when = ym => MONTHS[+ym.slice(5, 7) - 1] + " " + ym.slice(0, 4);
+  const fname = t => t.replace(/[^A-Za-z0-9 ]/g, "").trim().split(/ +/).slice(0, 4).join("_") + ".psd";
+  /* Some videos have no full-size image; fall back to the smaller one */
+  document.addEventListener("load", e => { const i = e.target; if (i.tagName === "IMG" && i.src.includes("maxresdefault") && i.naturalWidth <= 120) i.src = i.src.replace("maxresdefault", "hqdefault"); }, true);
+
+  /* Inspector */
+  const $ = id => document.getElementById(id);
+  const hex = c => "#" + c.map(n => Math.min(255, n).toString(16).padStart(2, "0")).join("").toUpperCase();
+  const palette = id => new Promise(res => {
+    const im = new Image(); im.crossOrigin = "anonymous";
+    im.onload = () => { try {
+      const c = document.createElement("canvas"); c.width = 80; c.height = 45; const x = c.getContext("2d"); x.drawImage(im, 0, 0, 80, 45);
+      const d = x.getImageData(0, 0, 80, 45).data, b = {};
+      for (let p = 0; p < d.length; p += 4) { const k = (d[p] >> 4) + "," + (d[p + 1] >> 4) + "," + (d[p + 2] >> 4); b[k] = (b[k] || 0) + 1; }
+      const top = Object.entries(b).sort((a, z) => z[1] - a[1]).map(([k]) => k.split(",").map(n => n * 16 + 8)), out = [];
+      for (const col of top) { if (out.every(o => Math.hypot(o[0] - col[0], o[1] - col[1], o[2] - col[2]) > 70)) out.push(col); if (out.length === 5) break; }
+      res(out);
+    } catch (e) { res([]); } };
+    im.onerror = () => res([]); im.src = TH(id, "mqdefault") + "?c=1";
+  });
+  let cur = 0;
+  async function show(k) {
+    cur = k; const v = B[k];
+    $("iimg").src = TH(v[0]); $("iname").textContent = fname(v[1]); $("ititle").textContent = v[1]; $("ich").textContent = CH[v[2]]; $("idate").textContent = when(v[3]);
+    $("iwatch").href = "https://www.youtube.com/watch?v=" + v[0];
+    document.querySelectorAll("#istrip button").forEach((b, j) => b.classList.toggle("on", j === k));
+    const p = await palette(v[0]);
+    if (cur === k) $("ipal").innerHTML = p.map(c => '<div><i style="background:' + hex(c) + '"></i><span>' + hex(c) + '</span></div>').join("");
+  }
+  $("istrip").innerHTML = B.map((v, i) => '<button type="button" data-i="' + i + '" aria-label="' + v[1].replace(/"/g, "&quot;") + '"><img src="' + TH(v[0], "mqdefault") + '" alt=""></button>').join("");
+  $("istrip").addEventListener("click", e => { const b = e.target.closest("button"); if (b) show(+b.dataset.i); });
+  show(0);
+
+  /* Wall: every thumbnail, some bigger than others */
+  $("wcount").textContent = T.length + " thumbnails";
+  $("wallgrid").innerHTML = T.map((v, i) => { const big = i % 9 === 0 || i % 9 === 5; return '<button type="button" class="' + (big ? "big" : "") + '" data-w="' + i + '" aria-label="' + v[1].replace(/"/g, "&quot;") + '"><img src="' + TH(v[0], big ? "maxresdefault" : "mqdefault") + '" alt="" loading="lazy"></button>'; }).join("");
+
+  /* Full-size view with arrows, for the inspector and the wall */
+  const lb = $("lb"), lbImg = lb.querySelector("img"), lbCap = lb.querySelector("figcaption");
+  let list = [], li = 0;
+  const lbShow = i => { li = (i + list.length) % list.length; const v = list[li]; lbImg.src = TH(v[0]); lbCap.innerHTML = v[1].replace(/</g, "&lt;") + "<small>" + CH[v[2]] + " · " + when(v[3]) + " · " + (li + 1) + " / " + list.length + "</small>"; };
+  const lbOpen = (l, i) => { list = l; lb.hidden = false; lbShow(i); };
+  $("icanvas").addEventListener("click", () => lbOpen(B, cur));
+  $("ifull").addEventListener("click", () => lbOpen(B, cur));
+  $("wallgrid").addEventListener("click", e => { const b = e.target.closest("button"); if (b) lbOpen(T, +b.dataset.w); });
+  lb.addEventListener("click", e => { if (e.target.closest(".lbx") || e.target === lb) lb.hidden = true; else if (e.target.closest(".lbp")) lbShow(li - 1); else if (e.target.closest(".lbn")) lbShow(li + 1); });
+  addEventListener("keydown", e => { if (lb.hidden) return; if (e.key === "Escape") lb.hidden = true; if (e.key === "ArrowLeft") lbShow(li - 1); if (e.key === "ArrowRight") lbShow(li + 1); });
 
     /* Chapter bar: the page works like a video with chapters.
      Bar positions live in "bar space" (segment widths), so every chapter, even the last, can be clicked and dragged across fully.
      The page itself only moves when the dot enters a different chapter. */
-  const TOTAL = 60;
-  const CHAPS = [["soon", "Coming soon"]];
+  const TOTAL = 120;
+  const CHAPS = [["best", "Best"], ["wall", "Every thumbnail"]];
   const chapEl = document.getElementById("chap"), segsEl = chapEl.querySelector(".segs"), namesEl = chapEl.querySelector(".names"), knob = chapEl.querySelector(".knob");
   const rTime = document.getElementById("rTime"), rName = document.getElementById("rName");
   const two = n => String(n).padStart(2, "0");
