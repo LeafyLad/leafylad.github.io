@@ -23,7 +23,7 @@
   .brand img { height: 26px; width: auto; }
   .bar nav { display: flex; align-items: center; gap: 26px; font-weight: 600; font-size: 15px; }
   .bar nav a { text-decoration: none; color: var(--soft); }
-  .bar nav a:hover { color: var(--text); }
+  .bar nav a:not(.hire):hover { color: var(--red); }
   .bar nav .hire { background: var(--kale); color: #fff; padding: 9px 18px; border-radius: 999px; }
 
   /* Sections framed with in/out points */
@@ -149,7 +149,7 @@
   <div class="wrap">
     <a class="brand" href="index.html"><img src="logo.png" alt="" width="34" height="26" >KaleTheSalad</a>
     <div class="readout" aria-live="off"><svg viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z"/></svg><b id="rTime">00:00 / 03:10</b><span id="rName">Intro</span></div>
-    <nav aria-label="Main"><a href="index.html">Home</a><a class="hire" href="contact.html">Hire me</a></nav>
+    <nav aria-label="Main"><a href="index.html">Home</a><a href="editing.html">Editing</a><a class="hire" href="contact.html">Hire me</a></nav>
   </div>
   <div class="chap" id="chap" aria-label="Page chapters"><div class="segs"></div><div class="knob"></div><div class="names"></div></div>
 </header>
