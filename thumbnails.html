@@ -3,313 +3,212 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Thumbnails | Cale Cullen (KaleTheSalad)</title>
-<meta name="description" content="YouTube thumbnails designed by Cale Cullen (KaleTheSalad).">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700;12..96,800&family=Literata:opsz,wght@7..72,400&display=swap" rel="stylesheet">
+<title>Thumbnails | Cale Cullen</title>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@800;900&family=Big+Shoulders+Text:wght@500;600;700;800&family=Literata:opsz,wght@7..72,400&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
 <style>
-  /* Thumbnails tab of the channel-style site. Header and tabs match index.html. */
-  :root {
-    --bg: #12140D; --raise: #1D2016; --raise-2: #282C1F; --line: #34392A;
-    --text: #EEF1E7; --soft: #B4B9A5; --mute: #8A8F7A; --kale: #7FC142; --kale-hi: #96D45C;
-    --display: "Bricolage Grotesque", "Arial Narrow", Arial, sans-serif;
-    --body: "Literata", Georgia, serif;
-    --wrap: 1284px;
-  }
-  *, *::before, *::after { box-sizing: border-box; min-width: 0; }
-  body { margin: 0; background: var(--bg); color: var(--text); font-family: var(--display); font-size: 16px; line-height: 1.5; -webkit-font-smoothing: antialiased; overflow-x: clip; }
+  :root { --bg: #0B0B0B; --raise: #151515; --raise-2: #1F1F1F; --line: #2A2A2A; --text: #EDEBE6; --soft: #BDBDBD; --mute: #8C8C8C; --kale: #E0262B; --red: #E0262B;
+    --d: "Big Shoulders Text", Arial, sans-serif; --b: "Literata", Georgia, serif; --m: "JetBrains Mono", monospace; }
+  * { box-sizing: border-box; min-width: 0; }
+  html { scroll-behavior: smooth; scroll-padding-top: 80px; }
+  body { margin: 0; background: var(--bg); color: var(--text); font-family: var(--d); -webkit-font-smoothing: antialiased; }
   img { display: block; max-width: 100%; }
   a { color: inherit; }
-  button { font: inherit; color: inherit; cursor: pointer; }
-  :focus-visible { outline: 3px solid var(--kale); outline-offset: 3px; }
-  .wrap { width: min(var(--wrap), 100% - 40px); margin-inline: auto; }
+  .wrap { width: min(1180px, 100% - 48px); margin-inline: auto; }
+  .tc { font-family: var(--m); font-size: 13px; color: var(--mute); letter-spacing: .02em; }
 
-  .bar { position: sticky; top: 0; z-index: 30; background: rgba(18, 20, 13, .95); backdrop-filter: blur(8px); }
-  .bar .wrap { display: flex; align-items: center; justify-content: space-between; height: 60px; }
-  .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; font-weight: 800; font-size: 20px; letter-spacing: -0.01em; }
-  .leaf { flex: none; width: 30px; height: 30px; border-radius: 50%; background: var(--kale); display: grid; place-items: center; }
-  .logo { width: auto; height: 30px; }
-  .pill { display: inline-flex; align-items: center; gap: 8px; text-decoration: none; font-weight: 700; font-size: 15px; padding: 10px 18px; border-radius: 999px; background: var(--raise-2); border: 0; }
-  .pill:hover { background: var(--line); }
-  .pill.kale { background: var(--kale); color: var(--bg); }
-  .pill.kale:hover { background: var(--kale-hi); }
+  /* Nav with a scroll playhead underneath */
+  .bar { position: sticky; top: 0; z-index: 40; background: rgba(11,11,11,.94); backdrop-filter: blur(8px); }
+  .bar .wrap { display: flex; align-items: center; justify-content: space-between; height: 64px; }
+  .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; font-weight: 700; font-size: 18px; }
+  .brand img { height: 26px; width: auto; }
+  .bar nav { display: flex; align-items: center; gap: 26px; font-weight: 600; font-size: 15px; }
+  .bar nav a { text-decoration: none; color: var(--soft); }
+  .bar nav a:not(.hire):hover { color: var(--red); }
+  .bar nav a.on { position: relative; color: var(--text); }
+  .bar nav a.on:not(.hire)::after { content: ""; position: absolute; left: 0; right: 0; bottom: -7px; height: 3px; border-radius: 2px; background: var(--red); }
+  .bar nav .hire.on { box-shadow: inset 0 0 0 2px #fff; }
+  .bar nav .hire { background: var(--kale); color: #fff; padding: 9px 18px; border-radius: 999px; }
 
-  /* Compact channel header */
-  .chead { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: clamp(16px, 2.5vw, 28px); align-items: center; padding: clamp(28px, 4vw, 44px) 0 6px; }
-  .avatar { width: clamp(72px, 8vw, 104px); aspect-ratio: 1; border-radius: 50%; object-fit: cover; height: auto; background: var(--raise-2); box-shadow: 0 0 0 4px var(--bg), 0 0 0 6px var(--line); }
-  
-  .chead h1 { margin: 0; font-weight: 800; font-size: clamp(30px, 3.6vw, 44px); line-height: 1.05; letter-spacing: -0.02em; display: flex; align-items: center; gap: 10px; }
-  .chead h1 svg { width: .5em; height: .5em; fill: var(--soft); }
-  .stats { margin: 6px 0 0; color: var(--soft); font-size: 15px; }
-  .stats b { color: var(--text); font-weight: 600; }
-  .socials { display: flex; gap: 10px; }
-  .socials a { width: 44px; height: 44px; border-radius: 50%; background: var(--raise-2); display: grid; place-items: center; transition: background .15s ease; }
-  .socials a:hover { background: var(--kale); }
-  .socials a:hover svg { fill: var(--bg); }
-  .socials svg { width: 20px; height: 20px; fill: var(--text); }
+  .btns { display: flex; gap: 12px; flex-wrap: wrap; }
+  .btn { display: inline-flex; align-items: center; gap: 8px; text-decoration: none; font-weight: 700; font-size: 16px; padding: 13px 22px; border-radius: 999px; background: var(--kale); color: #fff; }
+  .btn.g { background: var(--raise-2); color: var(--text); }
+  .btn svg { width: 14px; height: 14px; fill: currentColor; }
 
-  .tabs { border-bottom: 1px solid var(--line); margin-top: 18px; }
-  .tabs nav { display: flex; gap: 4px; overflow-x: auto; }
-  .tabs a { flex: none; text-decoration: none; font-weight: 600; font-size: 16px; color: var(--soft); padding: 12px 14px 14px; border-bottom: 3px solid transparent; }
-  .tabs a:hover { color: var(--text); }
-  .tabs a[aria-current="page"] { color: var(--text); border-color: var(--text); }
+  .bar .wrap { height: 58px; }
+  .readout { display: flex; align-items: center; gap: 10px; font-family: var(--m); font-size: 13px; color: var(--soft); }
+  .readout svg { width: 12px; height: 12px; fill: var(--text); }
+  .readout b { color: var(--text); font-weight: 500; }
+  .readout span { color: var(--kale); font-family: var(--d); font-weight: 700; font-size: 14px; }
+  .chap { width: min(1180px, 100% - 48px); margin-inline: auto; padding: 4px 0 8px; position: relative; cursor: pointer; user-select: none; touch-action: none; }
+  .chap .segs { display: flex; gap: 3px; height: 14px; align-items: center; }
+  .chap .seg:hover { background: rgba(255,255,255,.32); }
+  .chap .seg { position: relative; height: 4px; background: rgba(255,255,255,.18); border-radius: 2px; overflow: hidden; transition: height .12s; }
+  .chap:hover .seg { height: 7px; }
+  .chap .seg i { position: absolute; left: 0; top: 0; bottom: 0; width: 0; background: var(--red); }
+  .chap .knob { position: absolute; top: 5px; width: 14px; height: 14px; margin-left: -7px; border-radius: 50%; background: var(--red); box-shadow: 0 0 0 4px rgba(229,72,77,.2); pointer-events: none; }
+  .chap .names { display: flex; gap: 3px; margin-top: 2px; }
+  .chap .names a { font-size: 12px; font-weight: 600; color: var(--mute); text-decoration: none; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .chap .names a em { font-style: normal; font-family: var(--m); font-weight: 500; margin-right: 5px; }
+  .chap .names a.on { color: var(--text); }
+  .chap .names a.on em { color: var(--kale); }
+  @media (max-width: 820px) { .readout { display: none; } .chap .names a em { display: none; } } h1, h2, .brand { font-family: "Big Shoulders Display", Arial, sans-serif; font-weight: 900; } .intro h1, .shead h2, .contact h2 { letter-spacing: 0; } .intro h1 { font-size: clamp(84px, 11vw, 168px); line-height: .88; } .intro h1 .dot { display: inline-block; width: .17em; height: .17em; border-radius: 50%; background: var(--red); color: transparent; overflow: hidden; margin-left: .07em; }
 
-  /* Intro + category chips */
-  .intro { padding: 30px 0 18px; }
-  .intro h2 { margin: 0; font-weight: 800; font-size: clamp(30px, 3.4vw, 44px); letter-spacing: -0.02em; line-height: 1.05; }
-  .intro p { margin: 8px 0 0; font-family: var(--body); color: var(--soft); font-size: 17px; max-width: 60ch; }
-  .chips { position: sticky; top: 60px; z-index: 20; display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; padding: 12px 0; background: var(--bg); }
-  .chips::-webkit-scrollbar { display: none; }
-  .chip { flex: none; border: 0; border-radius: 8px; padding: 8px 14px; font-weight: 600; font-size: 14.5px; background: var(--raise-2); }
-  .chip:hover { background: var(--line); }
-  .chip[aria-pressed="true"] { background: var(--text); color: var(--bg); }
-  .chip span { color: var(--mute); font-weight: 500; margin-left: 4px; }
-  .chip[aria-pressed="true"] span { color: #555A48; }
-
-  /* Shelves (All view) */
-  .shelf { padding: 22px 0 26px; border-bottom: 1px solid var(--line); }
-  .shelf:last-child { border-bottom: 0; }
-  .shelf-head { display: flex; align-items: baseline; gap: 14px; margin-bottom: 14px; }
-  .shelf-head h3 { margin: 0; font-weight: 700; font-size: 21px; }
-  .shelf-head p { margin: 0; color: var(--mute); font-size: 14px; }
-  .arrows { display: flex; gap: 8px; margin-left: 14px; }
-  .arrows button { width: 36px; height: 36px; border-radius: 50%; border: 0; background: var(--raise-2); display: grid; place-items: center; }
-  .arrows button:hover { background: var(--line); }
-  .arrows svg { width: 18px; height: 18px; stroke: var(--text); fill: none; stroke-width: 2.4; }
-  .see { margin-left: auto; flex: none; background: none; border: 0; padding: 0; font-weight: 600; font-size: 15px; color: var(--kale); }
-  .see:hover { text-decoration: underline; }
-  .row { display: grid; grid-auto-flow: column; grid-auto-columns: calc((100% - 3 * 14px) / 4); gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
-  .row::-webkit-scrollbar { display: none; }
-  .row > * { scroll-snap-align: start; }
-  .featured .row { grid-auto-columns: calc((100% - 14px) / 2); }
-
-  /* Grid (single category view) */
-  .grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; padding: 18px 0 8px; }
-  .catdesc { margin: 18px 0 0; color: var(--soft); font-family: var(--body); font-size: 17px; }
-
-  .tile { position: relative; display: block; width: 100%; padding: 0; border: 0; border-radius: 10px; overflow: hidden; aspect-ratio: 16 / 9; background: var(--raise-2); }
-  .tile img { width: 100%; height: 100%; object-fit: cover; transition: transform .25s ease; }
-  .tile:hover img { transform: scale(1.04); }
-  #view { padding-bottom: 64px; }
-
-  /* Contact strip */
-  .cta { background: var(--kale); color: var(--bg); }
-  .cta .wrap { display: flex; justify-content: space-between; align-items: center; gap: 20px; flex-wrap: wrap; padding: 40px 0; }
-  .cta h2 { margin: 0; font-weight: 800; font-size: clamp(26px, 3vw, 38px); letter-spacing: -0.02em; }
-  .cta .pill { background: var(--bg); color: var(--text); font-size: 16px; padding: 12px 22px; }
-  .cta .pill:hover { background: var(--raise-2); }
-  footer { color: var(--mute); font-size: 14px; }
-  footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 16px; padding: 24px 0; }
-  footer a { color: var(--text); text-decoration: none; }
-  footer a:hover { color: var(--kale); }
-
-  /* Viewer */
-  dialog { border: 0; padding: 0; background: transparent; width: min(1200px, 94vw); max-width: none; overflow: visible; }
-  dialog::backdrop { background: rgba(8, 9, 5, .93); }
-  dialog img { width: 100%; aspect-ratio: 16 / 9; object-fit: contain; border-radius: 10px; background: #000; }
-  .vbar { display: flex; justify-content: space-between; align-items: center; margin-top: 12px; color: var(--soft); font-weight: 600; }
-  .vbtns { display: flex; gap: 8px; }
-  .vbtn { width: 46px; height: 46px; border-radius: 50%; border: 0; background: var(--raise-2); display: grid; place-items: center; }
-  .vbtn:hover { background: var(--line); }
-  .vbtn svg { width: 22px; height: 22px; stroke: var(--text); stroke-width: 2.4; fill: none; }
-
-  @media (max-width: 1000px) {
-    .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-    .row { grid-auto-columns: calc((100% - 2 * 14px) / 3); }
-  }
-  @media (max-width: 700px) {
-    .chead { grid-template-columns: auto minmax(0, 1fr); }
-    .socials { grid-column: 1 / -1; }
-    .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
-    .row, .featured .row { grid-auto-columns: 80%; }
-    .chips { top: 56px; }
-    .arrows, .shelf-head p { display: none; }
-  }
-  @media (prefers-reduced-motion: reduce) { .tile img { transition: none; } }
+  /* Contact page */
+  .bgfx { position: fixed; inset: -12% -20%; z-index: 0; display: flex; flex-direction: column; gap: 14px; transform: rotate(-4deg); pointer-events: none; }
+  .bgfx .r { display: flex; gap: 14px; padding-right: 14px; width: max-content; animation: slide 110s linear infinite; }
+  .bgfx .r:nth-child(3n+2) { animation-duration: 140s; }
+  .bgfx .r:nth-child(3n) { animation-duration: 170s; }
+  .bgfx i { flex: none; height: 64px; border-radius: 8px; background: #121212; border: 1px solid #181818; }
+  .bgfx i.k { background: #1a0f10; border-color: #2a1416; }
+  .bgshade { position: fixed; inset: 0; z-index: 0; pointer-events: none; background: radial-gradient(ellipse at 50% 35%, rgba(11,11,11,.55), rgba(11,11,11,.92) 75%); }
+  @keyframes slide { to { transform: translateX(-50%); } }
+  main, footer { position: relative; z-index: 1; }
+  body { overflow-x: clip; }
+  .top h1 { font: 900 clamp(64px, 9vw, 128px)/.95 "Big Shoulders Display", Arial, sans-serif; margin: 44px 0 10px; }
+  .top h1 i { display: inline-block; width: .17em; height: .17em; border-radius: 50%; background: var(--red); margin-left: .07em; }
+  .top p { font-size: 21px; font-weight: 600; color: var(--soft); margin: 0; max-width: 46ch; }
+  .cgrid { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 28px; margin: 40px 0 90px; align-items: start; }
+  .panel { background: rgba(21,21,21,.92); border: 1px solid var(--line); border-radius: 18px; padding: 30px; }
+  .panel h2 { margin: 0 0 18px; font: 900 34px/1 "Big Shoulders Display", Arial, sans-serif; }
+  form.cf2 { display: grid; gap: 18px; }
+  .cf2 label, .cf2 .lbl { display: grid; gap: 8px; font-weight: 700; font-size: 16px; color: var(--soft); }
+  .cf2 input, .cf2 textarea { font: 500 17px var(--d); color: var(--text); background: #0B0B0B; border: 1px solid #333; border-radius: 10px; padding: 13px 14px; resize: vertical; }
+  .cf2 input:focus, .cf2 textarea:focus { outline: 2px solid var(--red); border-color: transparent; }
+  .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .chips input { position: absolute; opacity: 0; pointer-events: none; }
+  .chips span { display: inline-block; padding: 9px 16px; border-radius: 999px; background: #1F1F1F; border: 1px solid #2A2A2A; color: var(--text); font-weight: 700; cursor: pointer; transition: background .15s, border-color .15s; }
+  .chips label { display: inline; }
+  .chips input:checked + span { background: var(--red); border-color: var(--red); color: #fff; }
+  .chips input:focus-visible + span { outline: 2px solid #fff; outline-offset: 2px; }
+  .sendrow { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; }
+  .sendrow .btn { border: 0; cursor: pointer; font: 700 18px var(--d); padding: 15px 30px; }
+  .sendrow small { color: var(--mute); font-size: 14px; }
+  .mailcard { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; padding: 18px 20px; border-radius: 14px; background: #0B0B0B; border: 1px solid var(--line); margin-bottom: 18px; }
+  .mailcard a { color: var(--red); font-weight: 800; font-size: 20px; text-decoration: none; word-break: break-all; }
+  .copy { font: 700 15px var(--d); background: #fff; color: #0B0B0B; border: 0; border-radius: 999px; padding: 9px 16px; cursor: pointer; }
+  .slist { display: grid; gap: 10px; }
+  .sbig { position: relative; display: flex; align-items: center; gap: 14px; padding: 16px 18px; border-radius: 14px; background: #1F1F1F; border: 1px solid #2A2A2A; color: var(--text); text-decoration: none; font: 700 18px var(--d); cursor: pointer; text-align: left; transition: background .15s, border-color .15s; }
+  .sbig:hover { background: var(--red); border-color: var(--red); color: #fff; }
+  .sbig svg { width: 24px; height: 24px; fill: currentColor; flex: none; }
+  .sbig svg.line { fill: none; stroke: currentColor; stroke-width: 2; }
+  .sbig svg .dot { fill: currentColor; stroke: none; }
+  .sbig small { margin-left: auto; font-size: 15px; font-weight: 600; opacity: .75; }
+  .sbig .ok { position: absolute; right: 16px; top: 50%; translate: 0 -50%; background: #fff; color: #0B0B0B; font-size: 15px; font-weight: 800; padding: 5px 12px; border-radius: 8px; opacity: 0; transition: opacity .2s; pointer-events: none; }
+  .sbig .ok.on { opacity: 1; }
+  .clients { margin-top: 24px; color: var(--mute); font-weight: 600; font-size: 15px; }
+  .clients b { color: var(--text); font-weight: 700; margin-right: 12px; white-space: nowrap; }
+  @media (max-width: 900px) { .cgrid { grid-template-columns: 1fr; } .row2 { grid-template-columns: 1fr; } }
+  footer { border-top: 1px solid var(--line); color: var(--mute); font-size: 14px; }
+  footer .wrap { display: flex; justify-content: space-between; padding: 22px 0; }
+  .soon { min-height: calc(100vh - 220px); display: flex; flex-direction: column; justify-content: center; padding: 40px 0 80px; }
+  .soon .tag { align-self: flex-start; background: var(--red); color: #fff; font-weight: 800; font-size: 15px; letter-spacing: .06em; padding: 6px 14px; border-radius: 999px; }
+  .soon h1 { font: 900 clamp(72px, 12vw, 180px)/.9 "Big Shoulders Display", Arial, sans-serif; margin: 18px 0 14px; }
+  .soon h1 i { display: inline-block; width: .17em; height: .17em; border-radius: 50%; background: var(--red); margin-left: .07em; }
+  .soon p { font-size: 21px; font-weight: 600; color: var(--soft); margin: 0 0 28px; max-width: 46ch; }
+  .bar nav a.on { position: relative; color: var(--text); }
+  .bar nav a.on:not(.hire)::after { content: ""; position: absolute; left: 0; right: 0; bottom: -7px; height: 3px; border-radius: 2px; background: var(--red); }
+  @media (prefers-reduced-motion: reduce) { .bgfx .r { animation: none; } }
 </style>
 </head>
 <body>
-
+<div class="bgfx" id="bgfx" aria-hidden="true"></div>
+<div class="bgshade"></div>
 <header class="bar">
   <div class="wrap">
-    <a class="brand" href="index.html"><img class="logo" src="logo.png" alt="" width="40" height="30">KaleTheSalad</a>
-    <a class="pill kale" href="index.html#contact">Hire me</a>
+    <a class="brand" href="index.html"><img src="logo.png" alt="" width="34" height="26" >KaleTheSalad</a>
+    <div class="readout" aria-live="off"><svg viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z"/></svg><b id="rTime">00:00 / 03:10</b><span id="rName">Intro</span></div>
+    <nav aria-label="Main"><a href="index.html">Home</a><a href="editing.html">Editing</a><a class="on" href="thumbnails.html" aria-current="page">Thumbnails</a><a href="photography.html">Photography</a><a class="hire" href="contact.html">Hire me</a></nav>
   </div>
+  <div class="chap" id="chap" aria-label="Page chapters"><div class="segs"></div><div class="knob"></div><div class="names"></div></div>
 </header>
 
-<main>
-  <div class="wrap">
-    <section class="chead" aria-label="About Cale Cullen">
-      <img class="avatar" src="avatar.jpg" alt="Photo of Cale Cullen" width="400" height="400">
-      <div>
-        <h1>Cale Cullen <svg viewBox="0 0 24 24" role="img" aria-label="Verified"><path d="M12 2a10 10 0 100 20 10 10 0 000-20zm-1.5 14.5l-4-4 1.4-1.4 2.6 2.6 5.6-5.6 1.4 1.4-7 7z"/></svg></h1>
-        <p class="stats"><b>@KaleTheSalad_</b> · Video editor &amp; thumbnail artist · Canada</p>
-      </div>
-      <nav class="socials" aria-label="Social links">
-        <a href="https://twitter.com/KaleTheSalad_" target="_blank" rel="noopener" aria-label="Twitter / X"><svg viewBox="0 0 24 24"><path d="M18.2 2.3h3.4l-7.4 8.4 8.7 11.5h-6.8l-5.3-7-6.1 7H1.3l7.9-9L.9 2.3h7l4.8 6.3 5.5-6.3zm-1.2 17.9h1.9L7.1 4.2H5.1l11.9 16z"/></svg></a>
-        <a href="https://www.twitch.tv/KaleTheSalad" target="_blank" rel="noopener" aria-label="Twitch"><svg viewBox="0 0 24 24"><path d="M4.3 2L3 5.4v13.8h4.6V22h2.6l2.8-2.8h3.7l5.3-5.3V2H4.3zm15.4 11L16.6 16h-4.6l-2.8 2.8V16H5.4V3.8h14.3V13zM16.6 7v5.4h-1.8V7h1.8zm-4.9 0v5.4H9.9V7h1.8z"/></svg></a>
-        <a href="mailto:ccullenbusiness@gmail.com?subject=Thumbnail%20inquiry" aria-label="Email ccullenbusiness@gmail.com"><svg viewBox="0 0 24 24"><path d="M3 5h18v14H3V5zm2 2v.5l7 4.5 7-4.5V7H5zm14 2.8l-7 4.5-7-4.5V17h14V9.8z"/></svg></a>
-      </nav>
-    </section>
-
-    <div class="tabs">
-      <nav aria-label="Pages">
-        <a href="index.html">Home</a>
-        <a href="thumbnails.html" aria-current="page">Thumbnails</a>
-        <a href="photography.html">Photography</a>
-        <a href="index.html#contact">Contact</a>
-      </nav>
-    </div>
-
-    <div class="intro">
-      <h2>Thumbnails</h2>
-      <p id="count">Designs made for YouTube creators, sorted by the kind of video they were for. Click any one to see it full size.</p>
-    </div>
-    <div class="chips" id="chips" role="group" aria-label="Filter thumbnails"></div>
-    <div id="view" aria-live="polite"></div>
-  </div>
-
-  <section class="cta">
-    <div class="wrap">
-      <h2>Need thumbnails for your channel?</h2>
-      <a class="pill" href="mailto:ccullenbusiness@gmail.com?subject=Thumbnail%20inquiry">Email me</a>
-    </div>
+<main class="wrap">
+  <section class="soon" id="soon" data-mark>
+    <span class="tag">Coming soon</span>
+    <h1>Thumbnails<i></i></h1>
+    <p>I'm putting together a full gallery of the 150+ thumbnails I've designed. Check back soon.</p>
+    <div class="btns"><a class="btn" href="editing.html">See my editing</a><a class="btn alt" href="contact.html">Hire me</a></div>
   </section>
 </main>
-
-<footer>
-  <div class="wrap">
-    <span>&copy; <span id="yr"></span> Cale Cullen</span>
-    <a href="#">Back to top</a>
-  </div>
-</footer>
-
-<dialog id="viewer" aria-label="Thumbnail viewer">
-  <img id="vImg" alt="">
-  <div class="vbar">
-    <span id="vCount"></span>
-    <div class="vbtns">
-      <button class="vbtn" type="button" id="vPrev" aria-label="Previous thumbnail"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
-      <button class="vbtn" type="button" id="vNext" aria-label="Next thumbnail"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
-      <button class="vbtn" type="button" id="vClose" aria-label="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
-    </div>
-  </div>
-</dialog>
+<footer><div class="wrap"><span>© Cale Cullen</span><span>KaleTheSalad</span></div></footer>
 
 <script>
 {
-  /* ---------- Your thumbnails ----------
-     Each entry is an image ID from Wix. To add a new one, add a full image link
-     or a file name you've uploaded to the repo (like "thumbs/new.png"). */
-  const THUMBS = [
-    "970c9a034d6c493cbefd7423e2fb22af","cda4754f69344bf1b9ea34a1813d02f8","39ba671a437242beb159eaf28f793ea6",
-    "51b5e6debcb34b9e96b406aea4bdd244","03e67cc7364b4c3faecd89dff84c4b9c","1f386d149913404696d5aa41d5835a98",
-    "e6b6ec10f10a4c0786c9d9c01038a923","c1988d31ea5a4df8ae4ddfb93ebabbeb","40ee9c70d0a445f8b3a462a7afbe8913",
-    "faefa4722496413493a41e96c742b996","3dd4d21b7bfb43f7934392d0342a95a1","4b1661910f3240428da385f4aa2d3aa0",
-    "8dc11e4c5a024e29b00d5dd2db1ee328","7fee5098097d4b0a958fdd1e06068300","c319b121778d4ec6b6e83a0a13671405",
-    "1df6462989594cde90a4f8379c032d92","28052eb2696b4943b03a9a1e04d02848","2f499d21347c4fbb818fe5ee8505ce70",
-    "0df4825bad344bf5bce528f87b661671","57ff02c9c6824fb2b80ec85c2b0f2d6d","eb004ef975254d3b93a4982511a547dd",
-    "f75c09cd0b6748038f488d92cd348360","e4ccaab83ff849dea02669b9ed136308","079d48c62ce445cd92ab8455c8cd5dad",
-    "81c5298c6caa4c429a7a65dc43cc84eb","93a2c31f188c4c7dbc49d6ecfdc45351","6067959fc4a54142af464327b2fc6683",
-    "2107595aaaf146f29fb4300ade725aea","cded37269d244a209684da9d3360f036","7853efed810245a88c21b98624187d69",
-    "d6748c9db018474384d90d313fcb1586","b523437771374152814d2a4cebffdcaf","1792cc3985ec4144b08638c39da3a6b5",
-    "b6cb789a5f4e4eb7a4acaf2b39e05fa6","aabdcd47eeb84429b2527f6b0ccbe163","e3f667b197724388baf8eeb82a4ee0df",
-    "8c722bded8464cb8a58d5ab946ccead9","dc6f4151d9c84f28b23f606749099fbb","3d095988ef204eba86fa13d5933e996a",
-    "3ecf7307d293489ca1f8b87fd9e42989","b7b70a8c426b4d468c7aa18fd8e30a8f","bd7363cebd6a44ef8e43969ec5b661fa",
-    "0d1994e92dce4e7da5f09b6a43616e61","c176647db7e44a528dfe09fe098dcc9f","1188d40fcb404103a58f50a80b9a1298",
-    "5da95fdf4d6d4eec80f281a5e2bfe9d2","90c88f1ea31e44bf86d66239933aead8","0dc12eed08004d1ea78ecad899b3aca0",
-    "26471bc960524e069d8daa8e7fb0cd7b","15c57d8ad361473596e28596808a82e5","9a4f7a850290413595ebb771ea5d520e"
-  ];
-
-  /* ---------- How they're organized ----------
-     Numbers refer to positions in the list above (1 = first). Move a number to change its section. */
-  const FEATURED = [1, 14, 29, 2, 45, 20, 31, 4];
-  const GROUPS = [
-    { key: "patch", name: "Patch notes & balance", blurb: "Buffs, nerfs, reworks and season updates.", items: [4, 8, 11, 15, 19, 22, 23, 24, 28, 38, 41, 43, 48, 51] },
-    { key: "news", name: "News & commentary", blurb: "Developer news, community drama and opinion videos.", items: [7, 12, 13, 14, 16, 17, 18, 26, 29, 31, 32, 33, 34, 36, 46, 49, 50] },
-    { key: "guides", name: "Guides & tier lists", blurb: "Ranked guides, tier lists and how-to videos.", items: [5, 6, 10, 25, 30, 37, 39, 42, 47] },
-    { key: "heroes", name: "Hero spotlights", blurb: "Deep dives on a single hero.", items: [1, 2, 20, 21, 27, 40, 44, 45] },
-    { key: "variety", name: "Streams & variety", blurb: "Stream highlights and other games.", items: [3, 9, 35] }
-  ];
-
-  const src = (t, w, h) => (t.includes("/") || t.includes(".")) ? t : "https://static.wixstatic.com/media/aefc72_" + t + "~mv2.png/v1/fill/w_" + w + ",h_" + h + ",al_c,q_85,enc_auto/t.png";
-  const view = document.getElementById("view"), chips = document.getElementById("chips");
-  document.getElementById("count").textContent = THUMBS.length + " designs made for YouTube creators, sorted by the kind of video they were for. Click any one to see it full size.";
-
-  const tile = (n, list, big) =>
-    '<button class="tile" type="button" data-n="' + n + '" data-list="' + list + '" aria-label="View thumbnail full size">' +
-    '<img src="' + (big ? src(THUMBS[n - 1], 960, 540) : src(THUMBS[n - 1], 640, 360)) + '" alt="" loading="lazy"></button>';
-
-  const lists = { featured: FEATURED, all: THUMBS.map((t, i) => i + 1) };
-  GROUPS.forEach(g => { lists[g.key] = g.items; });
-
-  // Chips
-  const chipData = [{ key: "all", name: "All" }].concat(GROUPS);
-  chips.innerHTML = chipData.map(c =>
-    '<button class="chip" type="button" data-key="' + c.key + '" aria-pressed="' + (c.key === "all") + '">' + c.name +
-    (c.key === "all" ? "" : "<span>" + c.items.length + "</span>") + '</button>').join("");
-
-  function renderAll() {
-    let html = '<section class="shelf featured"><div class="shelf-head"><h3>Featured</h3><p>A few favourites</p></div><div class="row">' +
-      FEATURED.map(n => tile(n, "featured", true)).join("") + '</div></section>';
-    GROUPS.forEach(g => {
-      html += '<section class="shelf"><div class="shelf-head"><h3>' + g.name + '</h3><p>' + g.items.length + ' designs</p>' +
-        '<button class="see" type="button" data-key="' + g.key + '">See all</button></div><div class="row">' +
-        g.items.map(n => tile(n, g.key, false)).join("") + '</div></section>';
-    });
-    view.innerHTML = html;
-    view.querySelectorAll(".shelf").forEach(sh => {
-      const row = sh.querySelector(".row"), head = sh.querySelector(".shelf-head");
-      if (!head.querySelector(".see")) { const sp = document.createElement("span"); sp.style.marginLeft = "auto"; head.appendChild(sp); }
-      const a = document.createElement("div");
-      a.className = "arrows";
-      a.innerHTML = '<button type="button" aria-label="Scroll left"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><button type="button" aria-label="Scroll right"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>';
-      head.appendChild(a);
-      const [l, r] = a.querySelectorAll("button");
-      l.addEventListener("click", () => row.scrollBy({ left: -row.clientWidth * 0.9, behavior: "smooth" }));
-      r.addEventListener("click", () => row.scrollBy({ left: row.clientWidth * 0.9, behavior: "smooth" }));
-    });
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let bg = "";
+  for (let r = 0; r < 14; r++) {
+    let row = "";
+    for (let k = 0; k < 14; k++) { const w = 90 + ((r * 37 + k * 71) % 300); row += '<i' + ((r * 3 + k * 5) % 11 === 0 ? ' class="k"' : '') + ' style="width:' + w + 'px"></i>'; }
+    bg += '<div class="r">' + row + row + '</div>';
   }
-  function renderGroup(key) {
-    const g = GROUPS.find(x => x.key === key);
-    view.innerHTML = '<p class="catdesc">' + g.blurb + '</p><div class="grid">' + g.items.map(n => tile(n, key, false)).join("") + '</div>';
-  }
-  function select(key, scroll) {
-    chips.querySelectorAll(".chip").forEach(c => c.setAttribute("aria-pressed", String(c.dataset.key === key)));
-    if (key === "all") renderAll(); else renderGroup(key);
-    if (scroll) chips.scrollIntoView({ block: "start" });
-  }
-  chips.addEventListener("click", e => { const c = e.target.closest(".chip"); if (c) select(c.dataset.key, false); });
-  view.addEventListener("click", e => { const s = e.target.closest(".see"); if (s) select(s.dataset.key, true); });
-  select("all", false);
+  document.getElementById("bgfx").innerHTML = bg;
 
-  // Viewer: arrows move through the section the thumbnail was opened from
-  const viewer = document.getElementById("viewer"), vImg = document.getElementById("vImg"), vCount = document.getElementById("vCount");
-  let curList = lists.all, pos = 0;
-  const show = p => {
-    pos = (p + curList.length) % curList.length;
-    vImg.src = src(THUMBS[curList[pos] - 1], 1280, 720);
-    vImg.alt = "Thumbnail " + curList[pos];
-    vCount.textContent = (pos + 1) + " of " + curList.length;
-  };
-  view.addEventListener("click", e => {
-    const b = e.target.closest(".tile");
-    if (!b) return;
-    curList = lists[b.dataset.list];
-    show(curList.indexOf(+b.dataset.n));
-    viewer.showModal();
-  });
-  document.getElementById("vPrev").addEventListener("click", () => show(pos - 1));
-  document.getElementById("vNext").addEventListener("click", () => show(pos + 1));
-  document.getElementById("vClose").addEventListener("click", () => viewer.close());
-  viewer.addEventListener("click", e => { if (e.target === viewer) viewer.close(); });
-  viewer.addEventListener("keydown", e => {
-    if (e.key === "ArrowLeft") show(pos - 1);
-    if (e.key === "ArrowRight") show(pos + 1);
-  });
 
-  document.getElementById("yr").textContent = new Date().getFullYear();
+    /* Chapter bar: the page works like a video with chapters.
+     Bar positions live in "bar space" (segment widths), so every chapter, even the last, can be clicked and dragged across fully.
+     The page itself only moves when the dot enters a different chapter. */
+  const TOTAL = 60;
+  const CHAPS = [["soon", "Coming soon"]];
+  const chapEl = document.getElementById("chap"), segsEl = chapEl.querySelector(".segs"), namesEl = chapEl.querySelector(".names"), knob = chapEl.querySelector(".knob");
+  const rTime = document.getElementById("rTime"), rName = document.getElementById("rName");
+  const two = n => String(n).padStart(2, "0");
+  const clock = s => two(Math.floor(s / 60)) + ":" + two(Math.floor(s % 60));
+  const maxY = () => Math.max(1, document.documentElement.scrollHeight - innerHeight);
+  let sb = [], bb = [], pinned = null, dragging = false, target = -1;
+  function measure() {
+    const m = maxY();
+    const starts = CHAPS.map(c => Math.max(0, Math.min(m, document.getElementById(c[0]).offsetTop - 80)));
+    starts[0] = 0;
+    sb = starts.map((s, i) => [s / m, i + 1 < starts.length ? starts[i + 1] / m : 1]);
+    const w = sb.map(b => Math.max(.1, b[1] - b[0])), tot = w.reduce((a, b) => a + b, 0);
+    let acc = 0;
+    bb = w.map(x => { const r = [acc / tot, (acc + x) / tot]; acc += x; return r; });
+    segsEl.innerHTML = w.map(x => '<div class="seg" style="flex:' + x + '"><i></i></div>').join("");
+    namesEl.innerHTML = w.map((x, i) => '<a style="flex:' + x + '" href="#' + CHAPS[i][0] + '"><em>' + clock(bb[i][0] * TOTAL) + '</em>' + CHAPS[i][1] + '</a>').join("");
+    update();
+  }
+  const scrollP = () => Math.min(1, Math.max(0, scrollY / maxY()));
+  const pageChapter = () => { const p = scrollP(); let c = 0; sb.forEach((b, i) => { if (p >= b[0] - 0.0005) c = i; }); return c; };
+  function scrollToBar() {
+    const p = scrollP(), i = pageChapter(), b = sb[i];
+    const f = b[1] - b[0] > 0.0005 ? Math.min(1, Math.max(0, (p - b[0]) / (b[1] - b[0]))) : (p >= 0.999 ? 1 : 0);
+    return bb[i][0] + f * (bb[i][1] - bb[i][0]);
+  }
+  function update() {
+    const x = pinned !== null ? pinned : scrollToBar();
+    const fills = segsEl.querySelectorAll("i"), names = namesEl.querySelectorAll("a"), segs = segsEl.querySelectorAll(".seg");
+    let cur = 0;
+    bb.forEach((b, i) => { if (x >= b[0] - 0.0005) cur = i; const f = Math.min(1, Math.max(0, (x - b[0]) / (b[1] - b[0]))); if (fills[i]) fills[i].style.width = (f * 100) + "%"; });
+    names.forEach((a, i) => a.classList.toggle("on", i === cur));
+    if (segs[cur]) {
+      const s = segs[cur].getBoundingClientRect(), base = segsEl.getBoundingClientRect();
+      knob.style.left = (s.left - base.left + s.width * Math.min(1, Math.max(0, (x - bb[cur][0]) / (bb[cur][1] - bb[cur][0])))) + "px";
+    }
+    rTime.textContent = clock(x * TOTAL) + " / " + clock(TOTAL);
+    rName.textContent = CHAPS[cur][1];
+  }
+  function seekTo(clientX) {
+    const segs = [...segsEl.querySelectorAll(".seg")];
+    let i = segs.findIndex(sg => clientX <= sg.getBoundingClientRect().right + 1.5);
+    if (i < 0) i = segs.length - 1;
+    const r = segs[i].getBoundingClientRect();
+    pinned = bb[i][0] + Math.min(1, Math.max(0, (clientX - r.left) / r.width)) * (bb[i][1] - bb[i][0]);
+    if (i !== target) {
+      target = i;
+      goTo(i);
+    }
+    update();
+  }
+  let anim = 0; const goTo = i => { cancelAnimationFrame(anim); const el = document.getElementById(CHAPS[i][0]), from = scrollY, to = Math.min(maxY(), Math.max(0, i ? el.getBoundingClientRect().top + scrollY - 80 : 0)), t0 = performance.now(), dur = reduce ? 0 : 550; const step = now => { const k = dur ? Math.min(1, (now - t0) / dur) : 1; scrollTo({ top: from + (to - from) * (1 - Math.pow(1 - k, 3)), behavior: "instant" }); anim = k < 1 ? requestAnimationFrame(step) : 0; }; anim = requestAnimationFrame(step); }; chapEl.addEventListener("pointerdown", e => { if (e.target.closest("a")) return; dragging = true; if (!anim) target = pageChapter(); chapEl.setPointerCapture(e.pointerId); seekTo(e.clientX); });
+  chapEl.addEventListener("pointermove", e => { if (dragging) seekTo(e.clientX); });
+  ["pointerup", "pointercancel"].forEach(ev => chapEl.addEventListener(ev, () => { dragging = false; }));
+  ["wheel", "touchstart", "keydown"].forEach(ev => addEventListener(ev, () => { if (!dragging) { cancelAnimationFrame(anim); anim = 0; } if (pinned !== null && !dragging) { pinned = null; update(); } }, { passive: true }));
+  addEventListener("scroll", update, { passive: true });
+  addEventListener("resize", measure);
+  addEventListener("load", measure);
+  setTimeout(measure, 300);
+  measure();
 }
 </script>
 </body>
