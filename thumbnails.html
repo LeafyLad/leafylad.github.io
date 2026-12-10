@@ -134,7 +134,8 @@
   .cnt { font: 500 13px var(--m); color: var(--mute); }
   .wall2 { display: grid; grid-template-columns: repeat(6, 1fr); grid-auto-flow: dense; gap: 8px; padding-bottom: 80px; }
   .wall2 button { display: block; padding: 0; border: 0; background: #151515; overflow: hidden; border-radius: 8px; aspect-ratio: 16 / 9; cursor: zoom-in; transition: transform .2s, box-shadow .2s; }
-  .wall2 button img { width: 100%; height: 100%; object-fit: cover; filter: brightness(.8); transition: filter .2s; }
+  .wall2 button img { width: 100%; height: 100%; object-fit: cover; transition: filter .25s; }
+  .wall2:has(button:hover) button:not(:hover) img { filter: grayscale(.8) brightness(.45); }
   .wall2 button:hover { transform: scale(1.08); z-index: 2; position: relative; box-shadow: 0 12px 40px #000, 0 0 0 2px var(--red); }
   .wall2 button:hover img { filter: none; }
   .wall2 .big { grid-column: span 2; grid-row: span 2; }
